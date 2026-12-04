@@ -1,9 +1,10 @@
 FROM php:8.3-apache
 
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends mariadb-client \
+    && apt-get install -y --no-install-recommends mariadb-client libonig-dev \
     && rm -rf /var/lib/apt/lists/* \
     && docker-php-ext-install pdo_mysql mbstring \
+    && find /var/www/html -type f -name '*.php' -not -path '*/tests/*' -exec php -l {} \; \
     && a2enmod rewrite headers
 
 COPY . /var/www/html/
