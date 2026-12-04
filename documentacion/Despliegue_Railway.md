@@ -2,7 +2,7 @@
 
 ## Arquitectura aislada
 
-El servicio web de JANZU corre en PHP 8.3 y Apache desde el `Dockerfile` de la raíz. JANZU necesita su propio servicio MySQL y un volumen para las fotos que se suban desde administración. No debe conectarse a la base usada por otro proyecto ni compartir su esquema.
+El servicio web de JANZU corre en PHP 8.3 y Apache desde el `Dockerfile` de la raíz, seleccionado explícitamente en `railway.json`. JANZU necesita su propio servicio MySQL y un volumen para las fotos que se suban desde administración. No debe conectarse a la base usada por otro proyecto ni compartir su esquema.
 
 ## Variables privadas del servicio web
 

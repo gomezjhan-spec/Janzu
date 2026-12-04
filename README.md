@@ -45,7 +45,7 @@ El archivo local de configuración está excluido de Git. No subas contraseñas 
 
 ## Publicación en Railway
 
-El repositorio incluye un `Dockerfile` para PHP 8.3 y Apache. En Railway, crea un servicio web desde `gomezjhan-spec/Janzu` y la rama `main`; Railway detecta el Dockerfile de la raíz. Crea para JANZU un servicio MySQL independiente, configura `MYSQL_DATABASE=janzu` y conecta las variables privadas `MYSQLHOST`, `MYSQLPORT`, `MYSQLDATABASE`, `MYSQLUSER` y `MYSQLPASSWORD` al servicio web como `JANZU_DB_HOST`, `JANZU_DB_PORT`, `JANZU_DB_NAME`, `JANZU_DB_USER` y `JANZU_DB_PASS`.
+El repositorio incluye un `Dockerfile` para PHP 8.3 y Apache y un `railway.json` que lo selecciona explícitamente. Conecta el servicio web de Railway a `gomezjhan-spec/Janzu`, rama `main`. Crea para JANZU un servicio MySQL independiente, configura `MYSQL_DATABASE=janzu` y conecta las variables privadas `MYSQLHOST`, `MYSQLPORT`, `MYSQLDATABASE`, `MYSQLUSER` y `MYSQLPASSWORD` al servicio web como `JANZU_DB_HOST`, `JANZU_DB_PORT`, `JANZU_DB_NAME`, `JANZU_DB_USER` y `JANZU_DB_PASS`.
 
 Al iniciar, el contenedor espera MySQL y ejecuta `database/janzu.sql`. Sus tablas se crean con `IF NOT EXISTS` y el catálogo inicial usa `INSERT IGNORE`; los siguientes reinicios no reemplazan cuentas, pedidos ni cambios posteriores. Las fotos que se cargan desde el panel deben guardarse en un volumen Railway montado en `/data/janzu/uploads`, con `JANZU_UPLOAD_DIR=/data/janzu/uploads`. Configura el healthcheck en `/health/` y genera un dominio público para el servicio web. No conectes JANZU al esquema de otra aplicación.
 
@@ -94,7 +94,7 @@ Abre una terminal de Laragon en la carpeta del proyecto y ejecuta:
 php tests/smoke.php
 ```
 
-El chequeo ejecuta 30 comprobaciones sobre salida, precios, rutas, CSRF, carrito, filtros, validaciones, configuración de Railway y almacenamiento de fotos. Los archivos PHP se validan con `php -l` y la sintaxis de JavaScript con `node --check assets/js/app.js`. En la prueba de navegador local se confirmó la carga del inicio, el detalle Morada Street, filtro por categoría/precio, actualización y retiro de bolsa, y mensajes específicos en acceso, registro y contacto. No se crearon cuentas, mensajes ni pedidos, ni se modificó inventario. Para la aceptación completa sigue los flujos de `tests/acceptance-checklist.md` en una base aislada.
+El chequeo ejecuta 31 comprobaciones sobre salida, precios, rutas, CSRF, carrito, filtros, validaciones, configuración de Railway y almacenamiento de fotos. Los archivos PHP se validan con `php -l` y la sintaxis de JavaScript con `node --check assets/js/app.js`. En la prueba de navegador local se confirmó la carga del inicio, el detalle Morada Street, filtro por categoría/precio, actualización y retiro de bolsa, y mensajes específicos en acceso, registro y contacto. No se crearon cuentas, mensajes ni pedidos, ni se modificó inventario. Para la aceptación completa sigue los flujos de `tests/acceptance-checklist.md` en una base aislada.
 
 Los recursos CSS y JavaScript llevan una versión derivada de su fecha de modificación para que el navegador aplique correcciones sin conservar archivos viejos en caché. El smoke test fija un directorio raíz y una ruta temporal de sesiones para ejecutarse desde CLI sin depender de Laragon.
 
