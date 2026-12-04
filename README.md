@@ -94,7 +94,7 @@ Abre una terminal de Laragon en la carpeta del proyecto y ejecuta:
 php tests/smoke.php
 ```
 
-El chequeo ejecuta 36 comprobaciones sobre salida, precios, rutas, CSRF, carrito, filtros, validaciones, configuración de Railway y almacenamiento de fotos. Los archivos PHP se validan con `php -l` y la sintaxis de JavaScript con `node --check assets/js/app.js`. En la prueba de navegador local se confirmó la carga del inicio, el detalle Morada Street, filtro por categoría/precio, actualización y retiro de bolsa, y mensajes específicos en acceso, registro y contacto. No se crearon cuentas, mensajes ni pedidos, ni se modificó inventario. Para la aceptación completa sigue los flujos de `tests/acceptance-checklist.md` en una base aislada.
+El chequeo ejecuta 37 comprobaciones sobre salida, precios, rutas, CSRF, carrito, filtros, validaciones, configuración de Railway y almacenamiento de fotos. Los archivos PHP se validan con `php -l` y la sintaxis de JavaScript con `node --check assets/js/app.js`. En la prueba de navegador local se confirmó la carga del inicio, el detalle Morada Street, filtro por categoría/precio, actualización y retiro de bolsa, y mensajes específicos en acceso, registro y contacto. No se crearon cuentas, mensajes ni pedidos, ni se modificó inventario. Para la aceptación completa sigue los flujos de `tests/acceptance-checklist.md` en una base aislada.
 
 Los recursos CSS y JavaScript llevan una versión derivada de su fecha de modificación para que el navegador aplique correcciones sin conservar archivos viejos en caché. El smoke test fija un directorio raíz y una ruta temporal de sesiones para ejecutarse desde CLI sin depender de Laragon.
 
