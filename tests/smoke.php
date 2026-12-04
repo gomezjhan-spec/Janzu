@@ -64,6 +64,8 @@ $databaseSource = file_get_contents(__DIR__ . '/../config/database.php');
 $assert(is_string($databaseSource) && str_contains($databaseSource, "getenv('MYSQLHOST')") && str_contains($databaseSource, "getenv('MYSQLPORT')"), 'La conexión debe aceptar las variables de Railway sin cambiar Laragon.');
 $assert(is_string($databaseSource) && str_contains($databaseSource, "';port=' ."), 'La conexión MySQL debe respetar el puerto configurado.');
 $assert(is_file(__DIR__ . '/../Dockerfile') && is_file(__DIR__ . '/../deploy/apache-janzu.conf'), 'El contenedor debe incluir Apache y su configuración de producción.');
+$dockerfileSource = file_get_contents(__DIR__ . '/../Dockerfile');
+$assert(is_string($dockerfileSource) && str_contains($dockerfileSource, 'a2enmod mpm_prefork rewrite headers') && str_contains($dockerfileSource, 'apache2ctl configtest'), 'La imagen debe cargar un solo MPM y validar Apache antes de desplegar.');
 $assert(is_file(__DIR__ . '/../scripts/railway-entrypoint.sh') && is_file(__DIR__ . '/../health/index.php'), 'El despliegue debe exponer una verificación de salud y arrancar Apache.');
 $assert(is_file(__DIR__ . '/../healthcheck') && trim((string) file_get_contents(__DIR__ . '/../healthcheck')) === 'ok', 'La comprobación de Railway debe ser estática e independiente de MySQL.');
 $assert(is_file(__DIR__ . '/../scripts/railway-db-init.sh'), 'La inicialización de MySQL debe ejecutarse desde un script separado.');
