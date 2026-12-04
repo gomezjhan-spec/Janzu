@@ -17,11 +17,11 @@ El servicio web de JANZU corre en PHP 8.3 y Apache desde el `Dockerfile` de la r
 | `JANZU_BOOTSTRAP_ADMIN_EMAIL` | Correo del propietario que administrará la tienda |
 | `JANZU_BOOTSTRAP_ADMIN_PASSWORD` | Contraseña temporal privada de al menos 16 caracteres |
 
-Configura el healthcheck como `/health/`. El endpoint comprueba que PHP responda sin revelar variables ni información de la base. El contenedor crea el esquema inicial al arrancar; el SQL es idempotente para tablas y productos de demostración. El volumen debe estar montado exactamente en `/data/janzu/uploads` para conservar las imágenes cargadas entre despliegues.
+Configura el healthcheck como `/health/`. El endpoint comprueba que PHP responda sin revelar variables ni información de la base. Apache inicia primero; un proceso secundario espera MySQL, crea la base `janzu` si falta e importa el esquema de forma idempotente. Los productos de muestra solo se insertan si no existían. El volumen debe estar montado exactamente en `/data/janzu/uploads` para conservar las imágenes cargadas entre despliegues.
 
 ## Puesta en marcha y cuidado de datos
 
-1. Crear el servicio MySQL de JANZU, separado de cualquier otra aplicación, con la base `janzu` y volumen persistente.
+1. Crear el servicio MySQL de JANZU, separado de cualquier otra aplicación y con volumen persistente. El inicializador del servicio web crea la base `janzu` si todavía no existe; el usuario de MySQL referenciado debe poder crear bases y tablas.
 2. Crear el servicio web conectado a `gomezjhan-spec/Janzu`, rama `main`; seleccionar `Dockerfile` como constructor si Railway no lo detecta automáticamente.
 3. Configurar las variables anteriores mediante referencias privadas y mantener las credenciales fuera del repositorio.
 4. Montar el volumen de imágenes y generar el dominio público del servicio web.
