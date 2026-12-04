@@ -30,9 +30,10 @@ No se incluye una contraseña universal de administrador. Usa una cuenta propia 
 1. En HeidiSQL, exporta primero la base `janzu` como respaldo SQL.
 2. Ejecuta `database/migrations/001_catalogo_y_consultas.sql`.
 3. Ejecuta `database/migrations/002_textos_catalogo.sql`.
-4. Copia la versión actualizada del proyecto a Laragon. No vuelvas a importar el SQL de instalación sobre tu base existente.
+4. Ejecuta `database/migrations/003_imagen_morada_street.sql` para asociar la foto a **Morada Street**.
+5. Copia la versión actualizada del proyecto a Laragon. No vuelvas a importar el SQL de instalación sobre tu base existente.
 
-La primera migración añade la columna de fotos y algunos índices solo si faltan. La segunda amplía las descripciones de los productos de muestra únicamente cuando aún tienen el texto original; también asigna dos fotos locales si coinciden los nombres. No elimina tablas ni registros.
+La primera migración añade la columna de fotos y algunos índices solo si faltan. La segunda amplía las descripciones de los productos de muestra únicamente cuando aún tienen el texto original; también asigna dos fotos locales si coinciden los nombres. La tercera actualiza únicamente la foto y el tono de `Morada Street` (id 6). Ninguna elimina tablas ni registros.
 
 Si tu base ya tenía cuentas de muestra, entra a **Mi cuenta → Cambiar contraseña** y actualiza la contraseña antes de presentar el proyecto.
 
@@ -54,6 +55,22 @@ El archivo local de configuración está excluido de Git. No subas contraseñas 
 - Formularios con token CSRF, consultas PDO preparadas, escape HTML, control por rol y sesión endurecida.
 - Cancelar un pedido devuelve las unidades al inventario; reabrirlo vuelve a comprobar existencias.
 - Diseño adaptable a celular, tableta y escritorio; navegación por teclado y soporte de movimiento reducido.
+- Los errores de formulario nombran el dato que falta o debe corregirse y se muestran junto al campo.
+- Los precios tienen mayor tamaño en tarjetas, detalle de producto y bolsa para facilitar su lectura.
+
+## Módulos funcionales
+
+El sistema se entrega con **7 módulos funcionales**:
+
+1. **Inicio y marca:** presentación de JANZU y acceso a las colecciones.
+2. **Catálogo y filtros:** búsqueda, categorías, rango de precios, disponibilidad, orden y paginación.
+3. **Ficha de producto:** descripción, precio, existencia, fotografía y selección de unidades.
+4. **Bolsa, checkout y pedidos:** cantidades, subtotales, datos de entrega, confirmación e historial del estado.
+5. **Cuentas de cliente:** registro, acceso, cierre de sesión, perfil, contraseña e historial personal.
+6. **Administración:** catálogo, fotografías, inventario, pedidos, clientes y consultas.
+7. **Contacto:** recepción y consulta administrativa de mensajes.
+
+La base de datos, la seguridad, los componentes de interfaz y la configuración son servicios compartidos por los módulos, no módulos adicionales.
 
 ## Imágenes de productos
 
@@ -67,7 +84,7 @@ Abre una terminal de Laragon en la carpeta del proyecto y ejecuta:
 php tests/smoke.php
 ```
 
-El chequeo valida funciones de salida, precios, rutas, formularios CSRF y saneamiento básico del carrito. Después sigue los flujos de la lista `tests/acceptance-checklist.md` con Apache y MySQL activos. El smoke test fija un directorio raíz y una ruta temporal de sesiones para poder ejecutarse desde CLI sin depender de la configuración local de Laragon.
+El chequeo valida funciones de salida, precios, rutas, formularios CSRF, saneamiento del carrito, mensajes específicos y jerarquía visual de precios. Después sigue los flujos de la lista `tests/acceptance-checklist.md` con Apache y MySQL activos. El smoke test fija un directorio raíz y una ruta temporal de sesiones para poder ejecutarse desde CLI sin depender de la configuración local de Laragon.
 
 ## Entrega académica DCIU
 
@@ -76,6 +93,12 @@ La memoria completa del proyecto, alineada con las cinco etapas de la guía del 
 Antes de entregar, completa nombres y fechas reales, y anexa evidencia auténtica de entrevistas, pruebas con personas, capturas por resolución/navegador y evaluación automática de accesibilidad. La memoria distingue esos pendientes de las funciones ya implementadas; no presenta resultados ficticios.
 
 El protocolo ampliado de validación está en [`tests/acceptance-checklist.md`](tests/acceptance-checklist.md). Las acciones que cambian pedidos, inventario o cuentas se deben probar en una base aislada con respaldo.
+
+## Documentos de entrega
+
+- [Datos de entrega en Word](documentacion/Datos_de_Entrega_JANZU.docx)
+- [Acta de entrega en PDF](documentacion/Acta_de_Entrega_JANZU.pdf)
+- [Registro de verificación técnica](documentacion/Verificacion_Tecnica_2026-12-03.md)
 
 ## Alcance del pago y el envío
 

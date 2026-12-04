@@ -8,12 +8,12 @@
 **Institución:** Universidad del Valle  
 **Docente:** Julián A. Balanta S., MSc  
 **Estudiante o equipo:** [Completar con nombres reales]  
-**Fecha de entrega:** [Completar]  
-**Versión del documento:** 1.0
+**Fecha de entrega:** 3 de diciembre de 2026  
+**Versión del documento:** 1.1
 
 ## Resumen ejecutivo
 
-JANZU es un prototipo funcional de comercio electrónico para explorar y pedir gorras desde una interfaz editorial, adaptable y en español. La solución reúne catálogo, filtros, detalle de producto, bolsa lateral, creación de pedidos, cuentas de cliente, contacto y administración. La propuesta de contenido prioriza etiquetas reconocibles, instrucciones concretas, estados visibles y mensajes que ayudan a continuar una tarea.
+JANZU es un prototipo funcional de comercio electrónico para explorar y pedir gorras desde una interfaz editorial, adaptable y en español. La solución reúne catálogo, filtros, detalle de producto, bolsa lateral, creación de pedidos, cuentas de cliente, contacto y administración. La propuesta de contenido prioriza etiquetas reconocibles, instrucciones concretas, estados visibles y mensajes de validación específicos ubicados junto al campo que necesita atención.
 
 La aplicación usa PHP, MySQL/MariaDB, PDO, HTML, CSS y JavaScript, y está preparada para ejecutarse en Laragon. El pago y la logística se coordinan fuera del prototipo: el sistema registra pedidos y descuenta inventario, pero no procesa pagos ni genera guías de envío.
 
@@ -24,13 +24,29 @@ Este expediente organiza el trabajo según las cinco etapas de la guía DCIU. Lo
 | Campo | Información |
 |---|---|
 | Proyecto | JANZU Headwear Collection |
-| Módulo | Tienda en línea y gestión de pedidos de gorras |
+| Módulos | 7 módulos funcionales; inventario en la sección siguiente |
 | Requerimientos relacionados | RF01–RF15, definidos en este documento |
 | Historias relacionadas | HU01–HU10, definidas en este documento |
-| Responsable de entrega | [Completar] |
-| Fecha de entrega | [Completar] |
-| Versión evaluada | 1.0 |
+| Responsable de entrega | Titular del repositorio GitHub gomezjhan-spec; nombre y firma del estudiante por confirmar |
+| Fecha de entrega | 3 de diciembre de 2026 |
+| Versión evaluada | 1.1 |
 | URL local | `http://localhost/janzu/` o `http://janzu.test/` |
+
+### Módulos funcionales entregados (7)
+
+| N.º | Módulo | Funciones incluidas |
+|---:|---|---|
+| 1 | Inicio y marca | Presentación, navegación y acceso a colecciones. |
+| 2 | Catálogo y filtros | Búsqueda, categoría, rango de precio, disponibilidad, orden y páginas. |
+| 3 | Ficha de producto | Descripción, precio, existencia, fotografía y selección de unidades. |
+| 4 | Bolsa, checkout y pedidos | Cantidades, totales, datos de entrega, confirmación e historial de estado. |
+| 5 | Cuenta del cliente | Registro, acceso, cierre de sesión, perfil, cambio de contraseña y pedidos propios. |
+| 6 | Administración | Catálogo, fotos, inventario, pedidos, clientes y consultas recibidas. |
+| 7 | Contacto | Envío de consultas y gestión administrativa de mensajes. |
+
+**Gestión del proyecto y documentación:** https://github.com/gomezjhan-spec/Janzu/tree/main/documentacion
+
+La base de datos, la seguridad, la configuración y los componentes de interfaz son servicios transversales; no se cuentan como módulos funcionales separados.
 
 ## 1. Planificación
 
@@ -433,7 +449,7 @@ La navegación mantiene enlaces principales de tienda, marca y contacto; cuenta 
 
 ### 2.10 Diseño de interfaz gráfica
 
-El diseño usa marfil, negro tinta, arena y gris; Georgia para títulos y una sans serif para lectura. El encabezado, la bolsa lateral, las tarjetas y los formularios mantienen etiquetas y acciones consistentes. La jerarquía prioriza imagen, nombre, precio y acción de compra. En móvil, navegación y contenido se reorganizan; CSS define puntos de adaptación en 1000, 760 y 480 px. Los estados usan texto además del color.
+El diseño usa marfil, negro tinta, arena y gris; Georgia para títulos y una sans serif para lectura. La navegación incorpora iconos SVG lineales y pequeños junto a las etiquetas de colección, categorías, cuenta, bolsa, panel, perfil, pedidos y administración; usan `currentColor`, mantienen los nombres visibles y se marcan como decorativos para no repetirlos con lector de pantalla. Las acciones superiores agrupan cerrar sesión, cuenta, panel y bolsa; el cierre queda separado por un divisor y el grupo se compacta en pantallas estrechas. El encabezado, la bolsa lateral, las tarjetas y los formularios mantienen etiquetas y acciones consistentes. La jerarquía prioriza imagen, nombre, precio y acción de compra. En móvil, navegación y contenido se reorganizan; CSS define puntos de adaptación en 1000, 760 y 480 px. Los estados usan texto además del color.
 
 ### 2.11 Planificación de interfaces UI/UX
 
@@ -556,7 +572,7 @@ Los casos de uso de compra se relacionan con RF01–RF10; el panel se relaciona 
 
 La base `janzu` incluye las tablas `usuarios`, `categorias`, `productos`, `pedidos`, `pedido_items` y `mensajes`. Los pedidos y sus líneas se relacionan por claves foráneas; los productos pertenecen a categoría; un pedido se asocia con usuario; una línea registra cantidad y precio al momento de pedido. El SQL de instalación evita `DROP TABLE`; las migraciones numeradas se usan para ampliar una base existente.
 
-**Archivos de implementación:** `database/janzu.sql`, `database/migrations/001_catalogo_y_consultas.sql`, `database/migrations/002_textos_catalogo.sql`. Para una base existente, respaldar primero y aplicar sólo las migraciones indicadas en el README; no reimportar el SQL de instalación sobre datos activos.
+**Archivos de implementación:** `database/janzu.sql`, `database/migrations/001_catalogo_y_consultas.sql`, `database/migrations/002_textos_catalogo.sql` y `database/migrations/003_imagen_morada_street.sql`. El producto `Morada Street` usa la foto local `assets/img/productos/morada-street.png`. Para una base existente, respaldar primero y aplicar sólo las migraciones indicadas en el README; no reimportar el SQL de instalación sobre datos activos.
 
 ### 3.3 Codificación
 
@@ -622,7 +638,7 @@ Registrar salida y versión de PHP con la entrega. Las pruebas automatizadas no 
 | Verificación | Resultado disponible | Límite |
 |---|---|---|
 | `php -l` en archivos PHP | 17 archivos revisados con PHP 8.3.31; todos pasaron. | Es verificación de sintaxis, no de conexión ni de flujo web. |
-| `php tests/smoke.php` | Resultado: `OK: 10 comprobaciones básicas pasaron.` | Chequeo unitario ligero de funciones y contrato de rutas; no usa pedidos reales. |
+| `php tests/smoke.php` | Resultado actual: `OK: 17 comprobaciones básicas pasaron.` | Chequeo unitario ligero de funciones y contrato de rutas; no usa pedidos reales. |
 | Sintaxis de `assets/js/app.js` | `node --check` terminó sin errores. | No reemplaza pruebas interactivas del menú y bolsa en navegador. |
 | Flujos GET en Laragon | En esta sesión no se pudo consultar `localhost` desde el entorno aislado de revisión. | Repetir en Laragon con la lista de aceptación; adjuntar capturas y versión final. |
 | Pedido que altera inventario | No ejecutado durante esta actualización. | Ejecutarlo sólo en una base de prueba aislada, nunca sobre datos activos. |
@@ -708,7 +724,7 @@ Para actualizar una base existente, respaldar primero y seguir el README; no imp
 
 1. Copiar la carpeta del proyecto a `C:\laragon\www\janzu`.
 2. Iniciar Apache y MySQL en Laragon.
-3. En HeidiSQL ejecutar `database/janzu.sql` para crear la base y cargar catálogo de muestra.
+3. En HeidiSQL ejecutar `database/janzu.sql` para crear la base y cargar catálogo de muestra con la foto de Morada Street.
 4. Abrir `http://localhost/janzu/` o `http://janzu.test/`.
 5. Crear cuenta desde “Entrar” → “Crear una cuenta”.
 6. Para una cuenta administradora local propia, ejecutar en HeidiSQL `UPDATE usuarios SET rol = 'admin' WHERE email = 'tu-correo@ejemplo.com';`, reemplazando el correo por la cuenta de prueba.
@@ -716,7 +732,7 @@ Para actualizar una base existente, respaldar primero y seguir el README; no imp
 
 #### Respaldo y configuración
 
-La conexión predeterminada del entorno Laragon apunta a `127.0.0.1`, base `janzu`, usuario `root`, contraseña vacía. Si difiere, establecer `JANZU_DB_HOST`, `JANZU_DB_NAME`, `JANZU_DB_USER`, `JANZU_DB_PASS` o crear `config/database.local.php` a partir del ejemplo. No subir ese archivo al repositorio.
+Para actualizar una instalación existente, respaldar primero y ejecutar en orden las migraciones numeradas pendientes; ejecutar `003_imagen_morada_street.sql` para asociar la nueva foto sin reimportar `database/janzu.sql`. La conexión predeterminada del entorno Laragon apunta a `127.0.0.1`, base `janzu`, usuario `root`, contraseña vacía. Si difiere, establecer `JANZU_DB_HOST`, `JANZU_DB_NAME`, `JANZU_DB_USER`, `JANZU_DB_PASS` o crear `config/database.local.php` a partir del ejemplo. No subir ese archivo al repositorio.
 
 #### Solución de problemas comunes
 
@@ -737,6 +753,9 @@ La conexión predeterminada del entorno Laragon apunta a `127.0.0.1`, base `janz
 | Anexo | Archivo o evidencia |
 |---|---|
 | Código fuente | Carpeta completa del proyecto JANZU y repositorio Git. |
+| Datos de entrega | Datos_de_Entrega_JANZU.docx, con los siete módulos y los dos recursos solicitados. |
+| Acta de entrega | Acta_de_Entrega_JANZU.pdf, con módulos, enlaces, alcance y campos de firma. |
+| Verificación técnica | Verificacion_Tecnica_2026-12-03.md, con resultados de sintaxis y prueba automatizada. |
 | Base de datos | `database/janzu.sql` y carpeta `database/migrations/`. |
 | Pruebas automatizadas | `tests/smoke.php` y salida de ejecución adjunta por el estudiante. |
 | Casos manuales | `tests/acceptance-checklist.md` y sección 4 de este documento. |

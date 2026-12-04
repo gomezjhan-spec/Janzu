@@ -262,6 +262,143 @@
         });
     }
 
+    const requiredMessages = {
+        nombre: 'Escribe tu nombre completo para continuar.',
+        email: 'Escribe tu correo electrónico para recibir la respuesta.',
+        asunto: 'Escribe el asunto de tu consulta.',
+        mensaje: 'Cuéntanos qué necesitas en el mensaje.',
+        password: 'Escribe tu contraseña para ingresar.',
+        telefono: 'Escribe el teléfono de contacto para el pedido.',
+        direccion: 'Escribe la dirección donde se entregará el pedido.',
+        clave_actual: 'Escribe tu contraseña actual para confirmar el cambio.',
+        clave_nueva: 'Crea una contraseña nueva para tu cuenta.',
+        confirmar_clave: 'Confirma la nueva contraseña.',
+        categoria_id: 'Selecciona una categoría para el producto.',
+        precio: 'Indica el precio de la gorra en pesos colombianos.',
+        stock: 'Indica cuántas unidades hay disponibles.',
+        descripcion: 'Escribe una descripción del producto.',
+        cantidad: 'Selecciona cuántas unidades quieres agregar.'
+    };
+
+    function fieldErrorMessage(input) {
+        const key = input.name || input.id || '';
+        const form = input.form;
+        if (input.validity.customError && input.validationMessage) return input.validationMessage;
+        if (key === 'confirmar_clave' && form) {
+            const newPassword = form.querySelector('[name="clave_nueva"]');
+            if (newPassword && input.value !== newPassword.value) {
+                return 'La confirmación debe coincidir con la nueva contraseña.';
+            }
+        }
+        if (input.validity.valueMissing) {
+            if (key === 'nombre' && input.closest('.admin-form')) return 'Escribe el nombre de la gorra.';
+            if (key === 'nombre' && input.closest('.form-card')) return 'Escribe tu nombre completo para continuar.';
+            if (key === 'email') return requiredMessages.email;
+            if (key === 'password' && input.autocomplete === 'new-password') return 'Crea una contraseña para tu cuenta.';
+            if (key === 'password') return requiredMessages.password;
+            return requiredMessages[key] || 'Completa ' + (input.labels?.[0]?.textContent || 'este dato').trim() + ' para continuar.';
+        }
+        if (input.validity.typeMismatch) {
+            if (input.type === 'email') return 'Escribe un correo válido con el formato nombre@dominio.com.';
+            if (input.type === 'url') return 'Escribe una dirección web válida.';
+        }
+        if (input.validity.tooShort) {
+            if (key === 'password' || key === 'clave_nueva') return 'La contraseña debe tener al menos ' + input.minLength + ' caracteres.';
+            return 'Escribe al menos ' + input.minLength + ' caracteres en ' + (input.labels?.[0]?.textContent || 'este campo').trim() + '.';
+        }
+        if (input.validity.tooLong) {
+            return 'Usa máximo ' + input.maxLength + ' caracteres en ' + (input.labels?.[0]?.textContent || 'este campo').trim() + '.';
+        }
+        if (input.validity.rangeUnderflow) {
+            if (key === 'precio') return 'El precio debe ser mayor que cero.';
+            if (key === 'stock') return 'El inventario no puede ser negativo.';
+            if (key === 'cantidad') return 'Agrega al menos una unidad.';
+            return 'El valor mínimo permitido para ' + (input.labels?.[0]?.textContent || 'este campo').trim() + ' es ' + input.min + '.';
+        }
+        if (input.validity.rangeOverflow) {
+            if (key === 'cantidad') return 'La cantidad supera las unidades disponibles de esta gorra.';
+            return 'El valor máximo permitido para ' + (input.labels?.[0]?.textContent || 'este campo').trim() + ' es ' + input.max + '.';
+        }
+        if (input.validity.stepMismatch) {
+            return key === 'precio'
+                ? 'Escribe el precio en pesos enteros, sin centavos.'
+                : 'Ajusta el valor de ' + (input.labels?.[0]?.textContent || 'este campo').trim() + ' al intervalo permitido.';
+        }
+        if (input.validity.patternMismatch) {
+            return 'Revisa el formato solicitado para ' + (input.labels?.[0]?.textContent || 'este campo').trim() + '.';
+        }
+        return 'Revisa el dato de ' + (input.labels?.[0]?.textContent || 'este campo').trim() + '.';
+    }
+
+    function validationContainer(input) {
+        return input.closest('.form-field, .filter-field, .cart-quantity') || input.closest('label') || input.parentElement;
+    }
+
+    function showFieldError(input, message) {
+        const container = validationContainer(input);
+        if (!container) return;
+        let error = container.querySelector('.field-error');
+        if (!error) {
+            error = document.createElement('p');
+            error.className = 'field-error';
+            error.dataset.clientValidation = 'true';
+            container.append(error);
+        }
+        if (!error.id) {
+            const safeName = (input.id || input.name || 'campo').replace(/[^a-zA-Z0-9_-]/g, '-');
+            error.id = 'field-error-' + safeName;
+        }
+        error.textContent = message;
+        error.setAttribute('role', 'alert');
+        input.setAttribute('aria-invalid', 'true');
+        const describedBy = new Set((input.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean));
+        describedBy.add(error.id);
+        input.setAttribute('aria-describedby', [...describedBy].join(' '));
+    }
+
+    function clearFieldError(input) {
+        const container = validationContainer(input);
+        const error = container?.querySelector('.field-error');
+        input.removeAttribute('aria-invalid');
+        if (error) {
+            const describedBy = new Set((input.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean));
+            describedBy.delete(error.id);
+            if (describedBy.size) input.setAttribute('aria-describedby', [...describedBy].join(' '));
+            else input.removeAttribute('aria-describedby');
+            error.remove();
+        }
+    }
+
+    document.querySelectorAll('form').forEach(form => {
+        const controls = [...form.querySelectorAll('input, select, textarea')].filter(input => !['hidden', 'submit', 'button', 'reset'].includes(input.type));
+        controls.forEach(input => {
+            input.addEventListener('invalid', () => {
+                const message = fieldErrorMessage(input);
+                input.setCustomValidity(message);
+                showFieldError(input, message);
+            });
+            input.addEventListener('input', () => {
+                input.setCustomValidity('');
+                if (input.validity.valid) clearFieldError(input);
+            });
+            input.addEventListener('change', () => {
+                input.setCustomValidity('');
+                if (input.validity.valid) clearFieldError(input);
+            });
+        });
+        form.addEventListener('submit', event => {
+            const confirmation = form.querySelector('[name="confirmar_clave"]');
+            const newPassword = form.querySelector('[name="clave_nueva"]');
+            if (confirmation && newPassword && confirmation.value !== newPassword.value) {
+                const message = 'La confirmación debe coincidir con la nueva contraseña.';
+                confirmation.setCustomValidity(message);
+                showFieldError(confirmation, message);
+                event.preventDefault();
+                confirmation.reportValidity();
+            }
+        });
+    });
+
     document.querySelectorAll('[data-flash]').forEach(message => setTimeout(() => message.remove(), 8000));
     loadCart();
 })();

@@ -27,21 +27,21 @@ $titulo = ($titulo ?? 'Headwear collection') . ' | JANZU';
             <span></span><span></span>
         </button>
         <nav class="primary-nav" id="primary-nav" aria-label="Principal" data-primary-nav>
-            <a href="<?= e(url('tienda.php')) ?>">Colección</a>
-            <a href="<?= e(url('tienda.php?cat=adultos')) ?>">Adultos</a>
-            <a href="<?= e(url('tienda.php?cat=jovenes')) ?>">Jóvenes</a>
-            <a href="<?= e(url('tienda.php?cat=ninos')) ?>">Niños</a>
-            <a href="<?= e(url('nosotros.php')) ?>">La marca</a>
-            <?php if ($currentUser): ?><form class="nav-logout" method="post" action="<?= e(url('auth/logout.php')) ?>"><?= csrf_campo() ?><button class="text-button" type="submit">Cerrar sesión</button></form><?php endif; ?>
+            <a class="nav-item" href="<?= e(url('tienda.php')) ?>"><?= icono('coleccion') ?><span>Colección</span></a>
+            <a class="nav-item" href="<?= e(url('tienda.php?cat=adultos')) ?>"><?= icono('adultos') ?><span>Adultos</span></a>
+            <a class="nav-item" href="<?= e(url('tienda.php?cat=jovenes')) ?>"><?= icono('jovenes') ?><span>Jóvenes</span></a>
+            <a class="nav-item" href="<?= e(url('tienda.php?cat=ninos')) ?>"><?= icono('ninos') ?><span>Niños</span></a>
+            <a class="nav-item" href="<?= e(url('nosotros.php')) ?>"><?= icono('marca') ?><span>La marca</span></a>
         </nav>
         <div class="header-actions">
+            <?php if ($currentUser): ?><form class="header-logout" method="post" action="<?= e(url('auth/logout.php')) ?>"><?= csrf_campo() ?><button class="text-button nav-item" type="submit" aria-label="Cerrar sesión" title="Cerrar sesión"><?= icono('salir') ?><span>Cerrar sesión</span></button></form><?php endif; ?>
             <a class="icon-link account-link" href="<?= e(url($currentUser ? 'cliente/index.php' : 'auth/login.php')) ?>" aria-label="<?= $currentUser ? 'Mi cuenta' : 'Iniciar sesión' ?>">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M4.5 20c.7-3.6 3.2-5.5 7.5-5.5s6.8 1.9 7.5 5.5"></path></svg>
+                <?= icono('cuenta') ?>
                 <span><?= $currentUser ? 'Mi cuenta' : 'Entrar' ?></span>
             </a>
-            <?php if ($currentUser && $currentUser['rol'] === 'admin'): ?><a class="admin-shortcut" href="<?= e(url('admin/index.php')) ?>">Panel</a><?php endif; ?>
+            <?php if ($currentUser && $currentUser['rol'] === 'admin'): ?><a class="admin-shortcut nav-item" href="<?= e(url('admin/index.php')) ?>" aria-label="Abrir panel de administración" title="Panel de administración"><?= icono('panel') ?><span>Panel</span></a><?php endif; ?>
             <a class="icon-link bag-link" href="<?= e(url('carrito.php')) ?>" aria-label="Abrir bolsa con <?= carrito_cantidad() ?> unidades" data-cart-toggle>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg>
+                <?= icono('carrito') ?>
                 <span class="bag-label">Bolsa</span><span class="bag-count" data-cart-count><?= carrito_cantidad() ?></span>
             </a>
         </div>

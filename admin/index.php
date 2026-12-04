@@ -149,7 +149,7 @@ require __DIR__ . '/../includes/header.php';
 ?>
 <section class="shell section admin-layout">
     <nav class="admin-side" aria-label="Administración">
-        <?php foreach ($sections as $key => $label): ?><a class="<?= $section === $key ? 'on' : '' ?>" href="<?= e(url('admin/index.php?s=' . $key)) ?>"><?= e($label) ?></a><?php endforeach; ?>
+        <?php foreach ($sections as $key => $label): ?><a class="admin-nav-item <?= $section === $key ? 'on' : '' ?>" href="<?= e(url('admin/index.php?s=' . $key)) ?>"><?= icono($key) ?><span><?= e($label) ?></span></a><?php endforeach; ?>
     </nav>
     <div class="admin-main">
         <span class="eyebrow">JANZU / Administración</span><h1><?= e($sections[$section]) ?>.</h1>
@@ -189,7 +189,7 @@ require __DIR__ . '/../includes/header.php';
                 <div class="form-grid">
                     <div class="form-field"><label for="nombre">Nombre de la pieza</label><input id="nombre" name="nombre" value="<?= e($formProduct['nombre']) ?>" maxlength="120" required></div>
                     <div class="form-field"><label for="categoria_id">Categoría</label><select id="categoria_id" name="categoria_id" required><?php foreach ($categories as $category): ?><option value="<?= (int) $category['id'] ?>" <?= (int) $formProduct['categoria_id'] === (int) $category['id'] ? 'selected' : '' ?>><?= e($category['nombre']) ?></option><?php endforeach; ?></select></div>
-                    <div class="form-field"><label for="precio">Precio (COP)</label><input id="precio" name="precio" type="number" min="1" max="999999999" step="1000" value="<?= e($formProduct['precio']) ?>" required></div>
+                    <div class="form-field"><label for="precio">Precio (COP)</label><input id="precio" name="precio" type="number" min="1" max="999999999" step="1" value="<?= e($formProduct['precio']) ?>" required></div>
                     <div class="form-field"><label for="stock">Unidades en inventario</label><input id="stock" name="stock" type="number" min="0" max="100000" value="<?= e($formProduct['stock']) ?>" required></div>
                     <div class="form-field"><label for="color">Tono principal</label><input id="color" name="color" type="color" value="<?= e($formProduct['color']) ?>"></div>
                     <div class="form-field"><label for="imagen">Fotografía (JPG, PNG o WEBP · máximo 2 MB)</label><input id="imagen" name="imagen" type="file" accept="image/jpeg,image/png,image/webp"><?php if (!empty($formProduct['imagen'])): ?><span class="form-note">Foto actual: <?= e($formProduct['imagen']) ?></span><label class="field-label"><input type="checkbox" name="quitar_imagen" value="1"> Quitar la foto actual</label><?php endif; ?></div>

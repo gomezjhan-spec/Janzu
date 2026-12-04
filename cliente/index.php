@@ -54,7 +54,7 @@ require __DIR__ . '/../includes/header.php';
 ?>
 <section class="shell section">
     <div class="account-head"><div><span class="eyebrow">JANZU / Mi cuenta</span><h1>Hola, <?= e($currentUser['nombre']) ?>.</h1><p class="lead">Aquí encuentras tus datos y el estado de tus pedidos.</p></div><a class="text-link" href="<?= e(url('tienda.php')) ?>">Volver a la colección <span aria-hidden="true">→</span></a></div>
-    <nav class="tabs" aria-label="Mi cuenta"><a class="<?= $section === 'perfil' ? 'on' : '' ?>" href="<?= e(url('cliente/index.php?s=perfil')) ?>">Mis datos</a><a class="<?= $section === 'pedidos' ? 'on' : '' ?>" href="<?= e(url('cliente/index.php?s=pedidos')) ?>">Mis pedidos</a></nav>
+    <nav class="tabs" aria-label="Mi cuenta"><a class="nav-item <?= $section === 'perfil' ? 'on' : '' ?>" href="<?= e(url('cliente/index.php?s=perfil')) ?>"><?= icono('perfil') ?><span>Mis datos</span></a><a class="nav-item <?= $section === 'pedidos' ? 'on' : '' ?>" href="<?= e(url('cliente/index.php?s=pedidos')) ?>"><?= icono('historial') ?><span>Mis pedidos</span></a></nav>
 
     <?php if ($section === 'pedidos'):
         $orders = db()->prepare('SELECT * FROM pedidos WHERE usuario_id = ? ORDER BY creado DESC, id DESC');

@@ -40,8 +40,19 @@ Completa este protocolo sobre la versión que se entregará. Las pruebas que cre
 | CP20 | Cambio de pedido | En base aislada, cancelar pedido y repetir cancelación. | Stock se reintegra una sola vez; estado coincide. | `[ ]` |
 | CP21 | Reapertura | Cancelar pedido, reducir stock y volver a confirmar. | No reabre sin stock; no deja valor negativo ni cambio parcial. | `[ ]` |
 | CP22 | Mensajes admin | Abrir mensaje y marcarlo leído. | Estado se actualiza; se mantiene el texto recibido. | `[ ]` |
+| CP23 | Foto Morada Street | Abrir `producto.php?id=6` y revisar tarjeta, detalle y bolsa. | Se muestra `morada-street.png`; imagen nítida, sin estirarse y asociada al producto correcto. | `[ ]` |
+| CP24 | Iconos de navegación | Revisar cabecera, bolsa, cuenta, panel, pestañas de cuenta, menú admin y pie en escritorio/móvil. | Los SVG mantienen tamaño y trazo; las etiquetas siguen claras y los iconos decorativos no duplican la lectura del lector de pantalla. | `[ ]` |
+| CP25 | Acciones superiores | Revisar cabecera como cliente y como admin en escritorio y móvil. | Cerrar sesión queda separado de cuenta; panel y bolsa mantienen espacio, orden y acceso legible. | `[ ]` |
 
 Para cada caso que no pase, registrar: paso reproducible, dato ficticio usado, resultado actual, resultado esperado, captura anonimizada, severidad, responsable y corrección vinculada a versión.
+
+### CP26. Mensajes específicos en formularios
+
+Enviar cada formulario vacío y probar un correo inválido, una contraseña demasiado corta y una confirmación distinta. El mensaje debe nombrar el dato que requiere atención, aparecer junto al control, ser anunciado por tecnología de asistencia y desaparecer al corregir el valor.
+
+### CP27. Lectura de precios
+
+Revisar el precio en una tarjeta, en una ficha de producto, en la bolsa y en la bolsa lateral, en escritorio y móvil. Debe tener mayor presencia y no desbordar el diseño.
 
 ## 4.2 Validación de enlaces
 

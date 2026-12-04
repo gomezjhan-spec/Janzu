@@ -43,6 +43,35 @@ function dinero(int|float|string $amount): string
     return '$' . number_format((float) $amount, 0, ',', '.');
 }
 
+function icono(string $name): string
+{
+    $icons = [
+        'coleccion' => '<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>',
+        'adultos' => '<circle cx="12" cy="8" r="3.3"/><path d="M5 20c.6-3.2 2.9-4.9 7-4.9s6.4 1.7 7 4.9"/>',
+        'jovenes' => '<path d="m2 9 10-5 10 5-10 5-10-5Z"/><path d="M6 11v5c3.3 2.1 8.7 2.1 12 0v-5M22 9v6"/>',
+        'ninos' => '<circle cx="12" cy="12" r="9"/><path d="M8.5 10h.01M15.5 10h.01M8.5 14c.8 1.2 2 1.8 3.5 1.8s2.7-.6 3.5-1.8"/>',
+        'marca' => '<path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3Z"/><path d="m19 14 .9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9L19 14Z"/>',
+        'cuenta' => '<circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c.7-3.6 3.2-5.5 7.5-5.5s6.8 1.9 7.5 5.5"/>',
+        'carrito' => '<path d="M2.5 4h2.2l2.1 10.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 1.9-1.5L21 8H6"/><circle cx="9.5" cy="20" r="1"/><circle cx="18" cy="20" r="1"/>',
+        'panel' => '<rect x="3.5" y="4" width="17" height="16" rx="1.5"/><path d="M3.5 9h17M9 9v11"/>',
+        'resumen' => '<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>',
+        'productos' => '<path d="m12 3 8.5 4.5v9L12 21l-8.5-4.5v-9L12 3Z"/><path d="m3.8 7.7 8.2 4.5 8.2-4.5M12 12.2V21"/>',
+        'pedidos' => '<path d="M6 3.5h12v17l-3-2-3 2-3-2-3 2v-17Z"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+        'clientes' => '<circle cx="9" cy="8" r="3"/><path d="M3.5 20c.5-3 2.3-4.5 5.5-4.5s5 1.5 5.5 4.5M16 5.4a3 3 0 0 1 0 5.8M17 15.8c2.1.5 3.2 1.9 3.5 4.2"/>',
+        'mensajes' => '<path d="M4 5.5h16v11H9l-5 3v-14Z"/><path d="M8 9h8M8 13h5"/>',
+        'salir' => '<path d="M10 4H5.5A1.5 1.5 0 0 0 4 5.5v13A1.5 1.5 0 0 0 5.5 20H10M14 8l4 4-4 4M8 12h10"/>',
+        'perfil' => '<circle cx="12" cy="8" r="3.2"/><path d="M5 20c.5-3.2 2.8-4.8 7-4.8s6.5 1.6 7 4.8"/>',
+        'historial' => '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+        'contacto' => '<path d="M3.5 6h17v12h-17z"/><path d="m4 7 8 6 8-6"/>',
+    ];
+
+    if (!isset($icons[$name])) {
+        return '';
+    }
+
+    return '<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' . $icons[$name] . '</svg>';
+}
+
 function ir(string $path): void
 {
     header('Location: ' . url($path));

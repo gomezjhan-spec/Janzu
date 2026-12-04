@@ -2,7 +2,7 @@
 <section class="customize-strip" aria-label="Personalización">
     <div class="shell customize-inner">
         <div><span class="eyebrow">Una idea propia</span><h2>Tu diseño también tiene lugar aquí.</h2></div>
-        <a class="button button-light" href="<?= e(url('contacto.php')) ?>">Hablemos de tu proyecto <span aria-hidden="true">↗</span></a>
+        <a class="button button-light nav-item" href="<?= e(url('contacto.php')) ?>"><?= icono('contacto') ?><span>Hablemos de tu proyecto</span><span aria-hidden="true">↗</span></a>
     </div>
 </section>
 <footer class="site-footer">
@@ -11,9 +11,9 @@
             <a class="wordmark wordmark-light" href="<?= e(url()) ?>"><span>JANZU</span><small>HEADWEAR COLLECTION</small></a>
             <p>Una selección de gorras para moverte a tu manera, todos los días.</p>
         </div>
-        <div><h2 class="footer-heading">Explora</h2><a href="<?= e(url('tienda.php')) ?>">Toda la colección</a><a href="<?= e(url('tienda.php?cat=adultos')) ?>">Adultos</a><a href="<?= e(url('tienda.php?cat=jovenes')) ?>">Jóvenes</a><a href="<?= e(url('tienda.php?cat=ninos')) ?>">Niños</a></div>
-        <div><h2 class="footer-heading">JANZU</h2><a href="<?= e(url('nosotros.php')) ?>">Nuestra historia</a><a href="<?= e(url('contacto.php')) ?>">Contacto</a><a href="<?= e(url('auth/registro.php')) ?>">Crear cuenta</a></div>
-        <div><h2 class="footer-heading">Estamos en</h2><p>Cali, Valle del Cauca<br>Colombia</p><a class="footer-contact" href="<?= e(url('contacto.php')) ?>">Escríbenos <span aria-hidden="true">↗</span></a></div>
+        <div><h2 class="footer-heading">Explora</h2><a class="footer-nav-link" href="<?= e(url('tienda.php')) ?>"><?= icono('coleccion') ?><span>Toda la colección</span></a><a class="footer-nav-link" href="<?= e(url('tienda.php?cat=adultos')) ?>"><?= icono('adultos') ?><span>Adultos</span></a><a class="footer-nav-link" href="<?= e(url('tienda.php?cat=jovenes')) ?>"><?= icono('jovenes') ?><span>Jóvenes</span></a><a class="footer-nav-link" href="<?= e(url('tienda.php?cat=ninos')) ?>"><?= icono('ninos') ?><span>Niños</span></a></div>
+        <div><h2 class="footer-heading">JANZU</h2><a class="footer-nav-link" href="<?= e(url('nosotros.php')) ?>"><?= icono('marca') ?><span>Nuestra historia</span></a><a class="footer-nav-link" href="<?= e(url('contacto.php')) ?>"><?= icono('contacto') ?><span>Contacto</span></a><a class="footer-nav-link" href="<?= e(url('auth/registro.php')) ?>"><?= icono('cuenta') ?><span>Crear cuenta</span></a></div>
+        <div><h2 class="footer-heading">Estamos en</h2><p>Cali, Valle del Cauca<br>Colombia</p><a class="footer-contact nav-item" href="<?= e(url('contacto.php')) ?>"><?= icono('contacto') ?><span>Escríbenos</span><span aria-hidden="true">↗</span></a></div>
     </div>
     <div class="shell footer-bottom"><span>© <?= date('Y') ?> JANZU</span><span>HEADWEAR FOR EVERY DAY</span></div>
 </footer>

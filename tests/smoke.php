@@ -22,6 +22,8 @@ $assert(e('<script>') === '&lt;script&gt;', 'La salida HTML debe escapar etiquet
 $assert(dinero(45000) === '$45.000', 'El precio debe mostrarse con separador colombiano.');
 $assert(url('tienda.php') === '/tienda.php', 'Las rutas deben resolver desde la raíz del proyecto en CLI.');
 $assert(str_contains(csrf_campo(), 'name="csrf"'), 'Los formularios deben incluir el token CSRF.');
+$cartIcon = icono('carrito');
+$assert(str_contains($cartIcon, '<svg') && str_contains($cartIcon, 'aria-hidden="true"'), 'Los iconos decorativos deben renderizar SVG accesible y coherente.');
 
 $_SESSION['carrito'] = ['2' => '5', '4' => '0', 'bad' => 8, '-5' => 3, '6' => '100'];
 $cleanCart = carrito();
@@ -30,12 +32,23 @@ $assert(carrito_cantidad() === 104, 'El contador debe sumar las unidades, no las
 
 $photoPath = foto_src(['id' => 1, 'nombre' => 'Prueba', 'imagen' => 'la-azul.jpg']);
 $assert(str_contains($photoPath, 'assets/img/productos/la-azul.jpg'), 'La foto local debe resolverse dentro del catálogo.');
+$moradaPhotoPath = foto_src(['id' => 6, 'nombre' => 'Morada Street', 'imagen' => 'morada-street.png']);
+$assert(str_contains($moradaPhotoPath, 'assets/img/productos/morada-street.png'), 'La foto nueva de Morada Street debe resolverse desde el catálogo.');
 $fallbackPath = foto_src(['id' => 2, 'nombre' => 'Prueba', 'imagen' => '../database/janzu.sql']);
 $assert(str_contains($fallbackPath, 'assets/img/cap-placeholder.svg'), 'Una ruta de imagen no válida debe usar el recurso neutro.');
 $card = tarjeta(['id' => 7, 'nombre' => 'Prueba urbana', 'categoria' => 'Adultos', 'descripcion' => 'Una descripción suficientemente larga para validar la tarjeta.', 'precio' => 52000, 'stock' => 3, 'destacado' => 0, 'imagen' => null]);
 $assert(str_contains($card, 'data-cart-add') && str_contains($card, 'action="/carrito.php"'), 'Las tarjetas deben enviar el alta a la bolsa sin forzar navegación.');
 $catalogSource = file_get_contents(__DIR__ . '/../tienda.php');
 $assert(is_string($catalogSource) && str_contains($catalogSource, 'LIMIT ? OFFSET ?') && !str_contains($catalogSource, 'LIMIT :limit OFFSET :offset'), 'La consulta del catálogo debe usar parámetros PDO de un solo tipo.');
+$adminSource = file_get_contents(__DIR__ . '/../admin/index.php');
+$assert(is_string($adminSource) && str_contains($adminSource, 'id="precio" name="precio" type="number" min="1" max="999999999" step="1"'), 'El formulario administrativo debe aceptar valores enteros de precio en pesos.');
+$headerSource = file_get_contents(__DIR__ . '/../includes/header.php');
+$assert(is_string($headerSource) && str_contains($headerSource, 'class="header-logout"') && str_contains($headerSource, 'aria-label="Cerrar sesión"'), 'Cerrar sesión debe estar agrupado con las acciones de cuenta y conservar nombre accesible.');
+$appSource = file_get_contents(__DIR__ . '/../assets/js/app.js');
+$assert(is_string($appSource) && str_contains($appSource, 'Escribe un correo válido con el formato nombre@dominio.com.'), 'Los correos inválidos deben recibir una instrucción específica.');
+$assert(is_string($appSource) && str_contains($appSource, 'La confirmación debe coincidir con la nueva contraseña.'), 'La confirmación de contraseña debe identificar el campo que necesita corrección.');
+$styleSource = file_get_contents(__DIR__ . '/../assets/css/style.css');
+$assert(is_string($styleSource) && str_contains($styleSource, '.product-buy strong { font-size: 16px;') && str_contains($styleSource, '.product-detail-price { display: flex; align-items: baseline; gap: 10px; margin: 21px 0; font-size: 26px;'), 'Los precios deben tener mayor presencia en tarjetas y páginas de producto.');
 
 if ($failures) {
     fwrite(STDERR, "Fallaron " . count($failures) . " de $checks comprobaciones:\n- " . implode("\n- ", $failures) . "\n");
