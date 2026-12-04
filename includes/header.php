@@ -13,7 +13,7 @@ $titulo = ($titulo ?? 'Headwear collection') . ' | JANZU';
     <meta name="csrf-token" content="<?= e(csrf()) ?>">
     <title><?= e($titulo) ?></title>
     <link rel="icon" href="<?= e(url('assets/img/favicon.svg')) ?>" type="image/svg+xml">
-    <link rel="stylesheet" href="<?= e(url('assets/css/style.css')) ?>">
+    <link rel="stylesheet" href="<?= e(url('assets/css/style.css')) ?>?v=<?= (int) filemtime(__DIR__ . '/../assets/css/style.css') ?>">
 </head>
 <body>
 <a class="skip-link" href="#main">Saltar al contenido</a>

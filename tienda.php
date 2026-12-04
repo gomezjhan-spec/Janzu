@@ -81,8 +81,8 @@ require __DIR__ . '/includes/header.php';
         <div class="filter-group">
             <div class="filter-field"><label for="q">Buscar</label><input id="q" name="q" type="search" value="<?= e($search) ?>" placeholder="Nombre o detalle"></div>
             <div class="filter-field"><label for="cat">Categoría</label><select id="cat" name="cat"><option value="">Toda la colección</option><?php foreach ($categories as $category): ?><option value="<?= e($category['slug']) ?>" <?= $categorySlug === $category['slug'] ? 'selected' : '' ?>><?= e($category['nombre']) ?></option><?php endforeach; ?></select></div>
-            <div class="filter-field"><label for="min">Precio desde</label><input id="min" name="min" type="number" min="0" step="1000" value="<?= $minPrice !== null ? $minPrice : '' ?>" placeholder="$ 0"></div>
-            <div class="filter-field"><label for="max">Precio hasta</label><input id="max" name="max" type="number" min="0" step="1000" value="<?= $maxPrice !== null ? $maxPrice : '' ?>" placeholder="Sin límite"></div>
+            <div class="filter-field"><label for="min">Precio desde</label><input id="min" name="min" type="number" min="0" step="1" value="<?= $minPrice !== null ? $minPrice : '' ?>" placeholder="$ 0"></div>
+            <div class="filter-field"><label for="max">Precio hasta</label><input id="max" name="max" type="number" min="0" step="1" value="<?= $maxPrice !== null ? $maxPrice : '' ?>" placeholder="Sin límite"></div>
             <label class="check-field"><input type="checkbox" name="disponible" value="1" <?= $inStock ? 'checked' : '' ?>> Disponibles ahora</label>
         </div>
         <div class="filter-group">

@@ -9,7 +9,7 @@
 **Docente:** Julián A. Balanta S., MSc  
 **Estudiante o equipo:** [Completar con nombres reales]  
 **Fecha de entrega:** 3 de diciembre de 2026  
-**Versión del documento:** 1.1
+**Versión del documento:** 1.2
 
 ## Resumen ejecutivo
 
@@ -29,7 +29,7 @@ Este expediente organiza el trabajo según las cinco etapas de la guía DCIU. Lo
 | Historias relacionadas | HU01–HU10, definidas en este documento |
 | Responsable de entrega | Titular del repositorio GitHub gomezjhan-spec; nombre y firma del estudiante por confirmar |
 | Fecha de entrega | 3 de diciembre de 2026 |
-| Versión evaluada | 1.1 |
+| Versión evaluada | 1.2 |
 | URL local | `http://localhost/janzu/` o `http://janzu.test/` |
 
 ### Módulos funcionales entregados (7)
@@ -638,12 +638,12 @@ Registrar salida y versión de PHP con la entrega. Las pruebas automatizadas no 
 | Verificación | Resultado disponible | Límite |
 |---|---|---|
 | `php -l` en archivos PHP | 17 archivos revisados con PHP 8.3.31; todos pasaron. | Es verificación de sintaxis, no de conexión ni de flujo web. |
-| `php tests/smoke.php` | Resultado actual: `OK: 17 comprobaciones básicas pasaron.` | Chequeo unitario ligero de funciones y contrato de rutas; no usa pedidos reales. |
+| `php tests/smoke.php` | Resultado actual: `OK: 24 comprobaciones básicas pasaron.` | Chequeo ligero de funciones y contratos; no crea pedidos reales. |
 | Sintaxis de `assets/js/app.js` | `node --check` terminó sin errores. | No reemplaza pruebas interactivas del menú y bolsa en navegador. |
-| Flujos GET en Laragon | En esta sesión no se pudo consultar `localhost` desde el entorno aislado de revisión. | Repetir en Laragon con la lista de aceptación; adjuntar capturas y versión final. |
+| Navegador local en Laragon | Inicio, Morada Street, filtro de adultos con `$43.001-$50.000`, agregar/actualizar/quitar bolsa y validación vacía de acceso, registro y contacto pasaron en recorrido de solo lectura. | No equivale a compra integral; no se crearon registros ni se cambió inventario. |
 | Pedido que altera inventario | No ejecutado durante esta actualización. | Ejecutarlo sólo en una base de prueba aislada, nunca sobre datos activos. |
 
-Los resultados automatizados anteriores corresponden a la copia de trabajo examinada. Completar las validaciones HTTP, de navegador y las operaciones que cambian datos con la misma versión exacta que se entregue.
+Las pruebas automatizadas corresponden a la misma copia sincronizada con las carpetas de Laragon. Antes de certificar aceptación completa, registrar operaciones que cambian datos, revisión en otros navegadores y resoluciones, pruebas con personas y evaluación externa de accesibilidad.
 
 ### 4.2 Validación de enlaces
 

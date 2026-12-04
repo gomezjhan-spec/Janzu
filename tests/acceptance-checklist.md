@@ -54,6 +54,14 @@ Enviar cada formulario vacío y probar un correo inválido, una contraseña dema
 
 Revisar el precio en una tarjeta, en una ficha de producto, en la bolsa y en la bolsa lateral, en escritorio y móvil. Debe tener mayor presencia y no desbordar el diseño.
 
+### CP28. Filtros de precio en pesos enteros
+
+Probar límites como `$43.001` y `$50.000`, junto con categoría y orden. Ambos valores deben aceptarse como enteros y los resultados deben quedar dentro del rango aplicado.
+
+### CP29. Actualización de recursos
+
+Después de cambiar CSS o JavaScript, recargar una página ya visitada. El navegador debe recibir la versión actual de los archivos y reflejar el cambio sin borrar manualmente toda la caché.
+
 ## 4.2 Validación de enlaces
 
 - [ ] Inicio → Tienda, Nosotros y Contacto.

@@ -291,6 +291,7 @@
             }
         }
         if (input.validity.valueMissing) {
+            if (input.dataset.requiredMessage) return input.dataset.requiredMessage;
             if (key === 'nombre' && input.closest('.admin-form')) return 'Escribe el nombre de la gorra.';
             if (key === 'nombre' && input.closest('.form-card')) return 'Escribe tu nombre completo para continuar.';
             if (key === 'email') return requiredMessages.email;
@@ -320,6 +321,8 @@
             return 'El valor máximo permitido para ' + (input.labels?.[0]?.textContent || 'este campo').trim() + ' es ' + input.max + '.';
         }
         if (input.validity.stepMismatch) {
+            if (key === 'min') return 'Escribe el precio mínimo en pesos enteros, sin decimales.';
+            if (key === 'max') return 'Escribe el precio máximo en pesos enteros, sin decimales.';
             return key === 'precio'
                 ? 'Escribe el precio en pesos enteros, sin centavos.'
                 : 'Ajusta el valor de ' + (input.labels?.[0]?.textContent || 'este campo').trim() + ' al intervalo permitido.';

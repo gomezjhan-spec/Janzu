@@ -25,6 +25,6 @@
     <div class="drawer-footer"><div class="drawer-total"><span>Subtotal</span><strong data-cart-drawer-total>$0</strong></div><p>El envío se coordina al confirmar tu pedido.</p><a class="button button-dark button-full" href="<?= e(url('carrito.php')) ?>">Revisar bolsa <span aria-hidden="true">→</span></a><a class="drawer-continue" href="<?= e(url('tienda.php')) ?>">Seguir explorando</a></div>
 </aside>
 <div class="toast" aria-live="polite" aria-atomic="true" data-toast></div>
-<script src="<?= e(url('assets/js/app.js')) ?>" defer></script>
+<script src="<?= e(url('assets/js/app.js')) ?>?v=<?= (int) filemtime(__DIR__ . '/../assets/js/app.js') ?>" defer></script>
 </body>
 </html>

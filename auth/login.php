@@ -34,7 +34,7 @@ require __DIR__ . '/../includes/header.php';
     <span class="eyebrow">JANZU / Tu cuenta</span><h1>Qué bueno verte.</h1><p class="lead">Entra para revisar tus pedidos, guardar tus datos y seguir el estado de cada entrega.</p>
     <form method="post" class="form-card">
         <?= csrf_campo() ?>
-        <div class="form-field"><label for="email">Correo electrónico</label><input id="email" type="email" name="email" value="<?= e($email) ?>" autocomplete="email" maxlength="150" required></div>
+        <div class="form-field"><label for="email">Correo electrónico</label><input id="email" type="email" name="email" value="<?= e($email) ?>" autocomplete="email" maxlength="150" data-required-message="Escribe el correo electrónico asociado a tu cuenta." required></div>
         <div class="form-field"><label for="password">Contraseña</label><input id="password" type="password" name="password" autocomplete="current-password" required></div>
         <button class="button button-dark" type="submit">Entrar a mi cuenta <span aria-hidden="true">→</span></button>
         <p class="form-links">¿Aún no tienes cuenta? <a href="<?= e(url('auth/registro.php')) ?>">Crea una aquí.</a></p>
