@@ -43,6 +43,16 @@ La configuración local por defecto apunta a `127.0.0.1`, base `janzu`, usuario 
 
 El archivo local de configuración está excluido de Git. No subas contraseñas ni credenciales a un repositorio.
 
+## Publicación en Railway
+
+El repositorio incluye un `Dockerfile` para PHP 8.3 y Apache. En Railway, crea un servicio web desde `gomezjhan-spec/Janzu` y la rama `main`; Railway detecta el Dockerfile de la raíz. Crea para JANZU un servicio MySQL independiente, configura `MYSQL_DATABASE=janzu` y conecta las variables privadas `MYSQLHOST`, `MYSQLPORT`, `MYSQLDATABASE`, `MYSQLUSER` y `MYSQLPASSWORD` al servicio web como `JANZU_DB_HOST`, `JANZU_DB_PORT`, `JANZU_DB_NAME`, `JANZU_DB_USER` y `JANZU_DB_PASS`.
+
+Al iniciar, el contenedor espera MySQL y ejecuta `database/janzu.sql`. Sus tablas se crean con `IF NOT EXISTS` y el catálogo inicial usa `INSERT IGNORE`; los siguientes reinicios no reemplazan cuentas, pedidos ni cambios posteriores. Las fotos que se cargan desde el panel deben guardarse en un volumen Railway montado en `/data/janzu/uploads`, con `JANZU_UPLOAD_DIR=/data/janzu/uploads`. Configura el healthcheck en `/health.php` y genera un dominio público para el servicio web. No conectes JANZU al esquema de otra aplicación.
+
+Para crear el primer administrador en una base nueva, define `JANZU_BOOTSTRAP_ADMIN_EMAIL` y `JANZU_BOOTSTRAP_ADMIN_PASSWORD` como variables privadas del servicio. El arranque crea esa cuenta solo cuando la tabla `usuarios` está vacía. Usa una contraseña temporal única, guárdala de forma segura y cámbiala al entrar. Si no defines esas variables, el visitante podrá registrarse y el propietario puede promover su cuenta con HeidiSQL o el cliente MySQL.
+
+La base local de Laragon no se carga automáticamente en Railway. Antes de copiar datos reales, respalda la base y revisa los datos personales que contiene; importa solo el catálogo que quieras publicar. El SQL inicial contiene productos de demostración, precios e inventario de muestra.
+
 ## Qué incluye
 
 - Identidad JANZU en negro `#151515`, marfil `#F7F6F2`, arena `#D8D0C4`, gris `#747474` y blanco.

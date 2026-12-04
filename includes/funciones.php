@@ -6,7 +6,8 @@ require_once __DIR__ . '/../config/database.php';
 if (session_status() !== PHP_SESSION_ACTIVE) {
     ini_set('session.use_strict_mode', '1');
     session_name('janzu_session');
-    $https = isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
+    $https = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+        || strtolower((string) ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '')) === 'https';
     session_set_cookie_params([
         'lifetime' => 0,
         'path' => '/',
@@ -203,13 +204,20 @@ function carrito_detalle(): array
 
 function foto_src(array $product): string
 {
-    $filename = basename((string) ($product['imagen'] ?? ''));
+    $storedPath = (string) ($product['imagen'] ?? '');
+    $isPersistentUpload = str_starts_with($storedPath, 'uploads/');
+    $filename = basename($storedPath);
     $extension = strtolower(pathinfo($filename, PATHINFO_EXTENSION));
     $allowed = ['jpg', 'jpeg', 'png', 'webp'];
-    $file = __DIR__ . '/../assets/img/productos/' . $filename;
+    $uploadDirectory = getenv('JANZU_UPLOAD_DIR') ?: (__DIR__ . '/../assets/img/productos/uploads');
+    $file = $isPersistentUpload
+        ? rtrim($uploadDirectory, DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR . $filename
+        : __DIR__ . '/../assets/img/productos/' . $filename;
 
     if ($filename !== '' && in_array($extension, $allowed, true) && is_file($file)) {
-        return url('assets/img/productos/' . rawurlencode($filename));
+        return $isPersistentUpload
+            ? url('product-uploads/' . rawurlencode($filename))
+            : url('assets/img/productos/' . rawurlencode($filename));
     }
     return url('assets/img/cap-placeholder.svg');
 }

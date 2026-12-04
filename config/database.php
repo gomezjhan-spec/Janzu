@@ -7,10 +7,13 @@ if (PHP_SAPI !== 'cli' && realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE
 }
 
 $settings = [
-    'host' => getenv('JANZU_DB_HOST') ?: '127.0.0.1',
-    'name' => getenv('JANZU_DB_NAME') ?: 'janzu',
-    'user' => getenv('JANZU_DB_USER') ?: 'root',
-    'pass' => getenv('JANZU_DB_PASS') !== false ? getenv('JANZU_DB_PASS') : '',
+    'host' => getenv('JANZU_DB_HOST') ?: (getenv('MYSQLHOST') ?: '127.0.0.1'),
+    'port' => getenv('JANZU_DB_PORT') ?: (getenv('MYSQLPORT') ?: '3306'),
+    'name' => getenv('JANZU_DB_NAME') ?: (getenv('MYSQLDATABASE') ?: (getenv('MYSQL_DATABASE') ?: 'janzu')),
+    'user' => getenv('JANZU_DB_USER') ?: (getenv('MYSQLUSER') ?: 'root'),
+    'pass' => getenv('JANZU_DB_PASS') !== false
+        ? getenv('JANZU_DB_PASS')
+        : (getenv('MYSQLPASSWORD') !== false ? getenv('MYSQLPASSWORD') : (getenv('MYSQL_ROOT_PASSWORD') ?: '')),
 ];
 
 $localSettingsFile = __DIR__ . '/database.local.php';
@@ -31,7 +34,7 @@ function db(): PDO
     }
 
     try {
-        $dsn = 'mysql:host=' . $settings['host'] . ';dbname=' . $settings['name'] . ';charset=utf8mb4';
+        $dsn = 'mysql:host=' . $settings['host'] . ';port=' . $settings['port'] . ';dbname=' . $settings['name'] . ';charset=utf8mb4';
         $pdo = new PDO($dsn, $settings['user'], $settings['pass'], [
             PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,

@@ -52,9 +52,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 if (!isset($types[$mime]) || !$imageInfo || $imageInfo[0] < 80 || $imageInfo[1] < 80 || $imageInfo[0] > 6000 || $imageInfo[1] > 6000) {
                     $errors[] = 'Usa una imagen JPG, PNG o WEBP válida de al menos 80 × 80 píxeles.';
                 } else {
-                    $imageName = 'product-' . bin2hex(random_bytes(12)) . '.' . $types[$mime];
-                    $destination = __DIR__ . '/../assets/img/productos/' . $imageName;
-                    if (!move_uploaded_file($upload['tmp_name'], $destination)) {
+                    $filename = 'product-' . bin2hex(random_bytes(12)) . '.' . $types[$mime];
+                    $uploadDirectory = getenv('JANZU_UPLOAD_DIR') ?: (__DIR__ . '/../assets/img/productos');
+                    $destination = rtrim($uploadDirectory, DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR . $filename;
+                    $imageName = getenv('JANZU_UPLOAD_DIR') ? 'uploads/' . $filename : $filename;
+                    if (!is_dir($uploadDirectory) && !mkdir($uploadDirectory, 0775, true) && !is_dir($uploadDirectory)) {
+                        $errors[] = 'No pudimos crear la carpeta persistente para las imágenes.';
+                    }
+                    if (!$errors && !move_uploaded_file($upload['tmp_name'], $destination)) {
                         $errors[] = 'No pudimos guardar la imagen. Revisa los permisos de la carpeta de productos.';
                     }
                 }

@@ -60,6 +60,14 @@ $assert(is_string($contactSource) && str_contains($contactSource, 'Escribe tu co
 $assert(is_string($appSource) && str_contains($appSource, 'La confirmación debe coincidir con la nueva contraseña.'), 'La confirmación de contraseña debe identificar el campo que necesita corrección.');
 $styleSource = file_get_contents(__DIR__ . '/../assets/css/style.css');
 $assert(is_string($styleSource) && str_contains($styleSource, '.product-buy strong { font-size: 16px;') && str_contains($styleSource, '.product-detail-price { display: flex; align-items: baseline; gap: 10px; margin: 21px 0; font-size: 26px;'), 'Los precios deben tener mayor presencia en tarjetas y páginas de producto.');
+$databaseSource = file_get_contents(__DIR__ . '/../config/database.php');
+$assert(is_string($databaseSource) && str_contains($databaseSource, "getenv('MYSQLHOST')") && str_contains($databaseSource, "getenv('MYSQLPORT')"), 'La conexión debe aceptar las variables de Railway sin cambiar Laragon.');
+$assert(is_string($databaseSource) && str_contains($databaseSource, "';port=' . $settings['port']"), 'La conexión MySQL debe respetar el puerto configurado.');
+$assert(is_file(__DIR__ . '/../Dockerfile') && is_file(__DIR__ . '/../deploy/apache-janzu.conf'), 'El contenedor debe incluir Apache y su configuración de producción.');
+$assert(is_file(__DIR__ . '/../scripts/railway-entrypoint.sh') && is_file(__DIR__ . '/../health.php'), 'El despliegue debe esperar MySQL y exponer una verificación de salud.');
+$adminUploadSource = file_get_contents(__DIR__ . '/../admin/index.php');
+$assert(is_string($adminUploadSource) && str_contains($adminUploadSource, "getenv('JANZU_UPLOAD_DIR')"), 'Las fotos administradas deben guardarse en el volumen persistente de Railway.');
+$assert(is_string($source = file_get_contents(__DIR__ . '/../includes/funciones.php')) && str_contains($source, "url('product-uploads/'"), 'Las fotos subidas deben servirse desde la ruta persistente protegida.');
 
 if ($failures) {
     fwrite(STDERR, "Fallaron " . count($failures) . " de $checks comprobaciones:\n- " . implode("\n- ", $failures) . "\n");

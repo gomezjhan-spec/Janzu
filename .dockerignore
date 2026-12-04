@@ -1,0 +1,12 @@
+.git
+.github
+.vscode
+.idea
+config/database.local.php
+documentacion/*.docx
+documentacion/*.pdf
+tests
+*.zip
+*.log
+Thumbs.db
+desktop.ini
