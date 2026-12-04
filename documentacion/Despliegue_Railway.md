@@ -17,7 +17,7 @@ El servicio web de JANZU corre en PHP 8.3 y Apache desde el `Dockerfile` de la r
 | `JANZU_BOOTSTRAP_ADMIN_EMAIL` | Correo del propietario que administrará la tienda |
 | `JANZU_BOOTSTRAP_ADMIN_PASSWORD` | Contraseña temporal privada de al menos 16 caracteres |
 
-Configura el healthcheck como `/health.php`. El endpoint comprueba que PHP responda sin revelar variables ni información de la base. El contenedor crea el esquema inicial al arrancar; el SQL es idempotente para tablas y productos de demostración. El volumen debe estar montado exactamente en `/data/janzu/uploads` para conservar las imágenes cargadas entre despliegues.
+Configura el healthcheck como `/health/`. El endpoint comprueba que PHP responda sin revelar variables ni información de la base. El contenedor crea el esquema inicial al arrancar; el SQL es idempotente para tablas y productos de demostración. El volumen debe estar montado exactamente en `/data/janzu/uploads` para conservar las imágenes cargadas entre despliegues.
 
 ## Puesta en marcha y cuidado de datos
 
