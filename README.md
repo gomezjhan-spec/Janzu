@@ -45,9 +45,9 @@ El archivo local de configuración está excluido de Git. No subas contraseñas 
 
 ## Publicación en Railway
 
-El repositorio incluye un `Dockerfile` para PHP 8.3 y Apache y un `railway.json` que lo selecciona explícitamente. Conecta el servicio web de Railway a `gomezjhan-spec/Janzu`, rama `main`. Crea para JANZU un servicio MySQL independiente, configura `MYSQL_DATABASE=janzu` y conecta las variables privadas `MYSQLHOST`, `MYSQLPORT`, `MYSQLDATABASE`, `MYSQLUSER` y `MYSQLPASSWORD` al servicio web como `JANZU_DB_HOST`, `JANZU_DB_PORT`, `JANZU_DB_NAME`, `JANZU_DB_USER` y `JANZU_DB_PASS`.
+El repositorio incluye un `Dockerfile` para PHP 8.3 y Apache y un `railway.json` que lo selecciona explícitamente. Conecta el servicio web de Railway a `gomezjhan-spec/Janzu`, rama `main`. Usa para JANZU un servicio MySQL independiente con `MYSQL_DATABASE=janzu`. En el servicio web, enlaza `JANZU_DB_HOST`, `JANZU_DB_PORT`, `JANZU_DB_USER` y `JANZU_DB_PASS` con las variables `MYSQLHOST`, `MYSQLPORT`, `MYSQLUSER` y `MYSQLPASSWORD` del servicio `JanzuDB`; define `JANZU_DB_NAME` con `JanzuDB.MYSQLDATABASE`. Mantén el usuario limitado que Railway crea para esa base.
 
-Apache inicia enseguida para que Railway complete el healthcheck estático en `/healthcheck`. En paralelo, un inicializador conecta al servidor MySQL, crea la base `janzu` si falta y ejecuta `database/janzu.sql`. Las tablas se crean con `IF NOT EXISTS` y el catálogo inicial usa `INSERT IGNORE`, por lo que los reinicios no borran cuentas, pedidos ni cambios posteriores. Las fotos que se cargan desde el panel deben guardarse en un volumen Railway montado en `/data/janzu/uploads`, con `JANZU_UPLOAD_DIR=/data/janzu/uploads`. Genera un dominio público para el servicio web. No conectes JANZU al esquema de otra aplicación.
+Antes de iniciar Apache, el contenedor valida la conexión y ejecuta `database/janzu.sql` dentro de la base asignada a JANZU. La importación fija UTF-8, las tablas se crean con `IF NOT EXISTS` y el catálogo inicial usa `INSERT IGNORE`; no borra pedidos ni cambios posteriores. Las fotos que se cargan desde el panel deben guardarse en un volumen Railway montado en `/data/janzu/uploads`, con `JANZU_UPLOAD_DIR=/data/janzu/uploads`. Genera un dominio público para el servicio web. No conectes JANZU al esquema de otra aplicación.
 
 Para crear el primer administrador en una base nueva, define `JANZU_BOOTSTRAP_ADMIN_EMAIL` y `JANZU_BOOTSTRAP_ADMIN_PASSWORD` como variables privadas del servicio. El arranque crea esa cuenta solo cuando la tabla `usuarios` está vacía. Usa una contraseña temporal única, guárdala de forma segura y cámbiala al entrar. Si no defines esas variables, el visitante podrá registrarse y el propietario puede promover su cuenta con HeidiSQL o el cliente MySQL.
 
@@ -129,3 +129,4 @@ database/              instalación y migraciones SQL
 includes/              componentes, sesión y funciones comunes
 tests/                 chequeos y lista de aceptación
 ```
+

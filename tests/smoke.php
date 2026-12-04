@@ -73,6 +73,7 @@ $assert(is_file(__DIR__ . '/../healthcheck') && trim((string) file_get_contents(
 $assert(is_file(__DIR__ . '/../scripts/railway-db-init.sh'), 'La inicialización de MySQL debe ejecutarse desde un script separado.');
 $dbInitSource = file_get_contents(__DIR__ . '/../scripts/railway-db-init.sh');
 $assert(is_string($dbInitSource) && str_contains($dbInitSource, 'MYSQL_PWD=') && str_contains($dbInitSource, 'database/janzu.sql') && str_contains($dbInitSource, "-e '/^USE janzu;$/d'"), 'El inicio debe importar el esquema en la base asignada sin exponer claves ni requerir permisos globales.');
+$assert(is_string($dbInitSource) && str_contains($dbInitSource, '--default-character-set=utf8mb4') && str_contains($dbInitSource, 'CONVERT(BINARY CONVERT'), 'Los textos del catálogo deben conservar UTF-8 al importarse y corregirse si ya quedaron mal codificados.');
 $assert(is_string($dbInitSource) && preg_match('/^\s*(?:db_client|mariadb)\b.*CREATE DATABASE/m', $dbInitSource) !== 1, 'El usuario de aplicación no debe requerir permiso para crear bases en el servidor.');
 $assert(is_string($entrypointSource) && strpos($entrypointSource, 'janzu-db-init') < strpos($entrypointSource, 'exec apache2-foreground'), 'Apache debe esperar a que el esquema esté listo antes de servir la tienda.');
 $railwayConfig = json_decode((string) file_get_contents(__DIR__ . '/../railway.json'), true);

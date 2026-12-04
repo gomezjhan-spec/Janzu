@@ -22,7 +22,7 @@ esac
 # La clave sólo se entrega al proceso cliente; no se escribe en archivos ni
 # aparece en los argumentos del proceso.
 db_client() {
-    MYSQL_PWD="$JANZU_DB_PASS" mariadb --protocol=TCP --connect-timeout=3 \
+    MYSQL_PWD="$JANZU_DB_PASS" mariadb --protocol=TCP --default-character-set=utf8mb4 --connect-timeout=3 \
         --host="$JANZU_DB_HOST" --port="$JANZU_DB_PORT" --user="$JANZU_DB_USER" "$@"
 }
 
@@ -50,6 +50,23 @@ trap 'rm -f "$schema_file"' EXIT HUP INT TERM
 sed -e '/^CREATE DATABASE IF NOT EXISTS janzu /d' \
     -e '/^USE janzu;$/d' /var/www/html/database/janzu.sql > "$schema_file"
 db_client "$JANZU_DB_NAME" < "$schema_file"
+
+# El primer despliegue importó el SQL sin fijar el juego de caracteres del
+# cliente. Repara sólo textos de catálogo con mojibake; no toca inventario.
+db_client "$JANZU_DB_NAME" <<'SQL'
+SET NAMES utf8mb4;
+UPDATE categorias
+SET nombre = CONVERT(BINARY CONVERT(nombre USING latin1) USING utf8mb4),
+    descripcion = CONVERT(BINARY CONVERT(descripcion USING latin1) USING utf8mb4)
+WHERE nombre LIKE '%Ã%' OR nombre LIKE '%Â%'
+   OR descripcion LIKE '%Ã%' OR descripcion LIKE '%Â%';
+UPDATE productos
+SET nombre = CONVERT(BINARY CONVERT(nombre USING latin1) USING utf8mb4),
+    descripcion = CONVERT(BINARY CONVERT(descripcion USING latin1) USING utf8mb4)
+WHERE nombre LIKE '%Ã%' OR nombre LIKE '%Â%'
+   OR descripcion LIKE '%Ã%' OR descripcion LIKE '%Â%';
+SQL
+
 php /var/www/html/scripts/railway-bootstrap-admin.php
 echo "[JANZU] Esquema y cuenta inicial verificados."
 
