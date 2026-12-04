@@ -67,6 +67,8 @@ $assert(is_file(__DIR__ . '/../Dockerfile') && is_file(__DIR__ . '/../deploy/apa
 $dockerfileSource = file_get_contents(__DIR__ . '/../Dockerfile');
 $assert(is_string($dockerfileSource) && str_contains($dockerfileSource, 'a2enmod mpm_prefork rewrite headers') && str_contains($dockerfileSource, 'apache2ctl configtest'), 'La imagen debe cargar un solo MPM y validar Apache antes de desplegar.');
 $assert(is_file(__DIR__ . '/../scripts/railway-entrypoint.sh') && is_file(__DIR__ . '/../health/index.php'), 'El despliegue debe exponer una verificación de salud y arrancar Apache.');
+$entrypointSource = file_get_contents(__DIR__ . '/../scripts/railway-entrypoint.sh');
+$assert(is_string($entrypointSource) && str_contains($entrypointSource, 'mpm_event.load') && str_contains($entrypointSource, 'apache2ctl configtest'), 'El inicio debe corregir y validar los módulos de Apache en tiempo de ejecución.');
 $assert(is_file(__DIR__ . '/../healthcheck') && trim((string) file_get_contents(__DIR__ . '/../healthcheck')) === 'ok', 'La comprobación de Railway debe ser estática e independiente de MySQL.');
 $assert(is_file(__DIR__ . '/../scripts/railway-db-init.sh'), 'La inicialización de MySQL debe ejecutarse desde un script separado.');
 $dbInitSource = file_get_contents(__DIR__ . '/../scripts/railway-db-init.sh');
