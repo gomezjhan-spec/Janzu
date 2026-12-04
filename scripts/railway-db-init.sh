@@ -18,38 +18,38 @@ case "$JANZU_DB_NAME" in
         exit 1
         ;;
 esac
-if [ "$JANZU_DB_NAME" != "janzu" ]; then
-    echo "[JANZU] El esquema del proyecto debe instalarse en la base janzu." >&2
-    exit 1
-fi
 
-credentials_file="$(mktemp)"
-trap 'rm -f "$credentials_file"' EXIT HUP INT TERM
-chmod 600 "$credentials_file"
-printf '[client]\nhost=%s\nport=%s\nuser=%s\npassword=%s\n' \
-    "$JANZU_DB_HOST" "$JANZU_DB_PORT" "$JANZU_DB_USER" "$JANZU_DB_PASS" > "$credentials_file"
+# La clave sólo se entrega al proceso cliente; no se escribe en archivos ni
+# aparece en los argumentos del proceso.
+db_client() {
+    MYSQL_PWD="$JANZU_DB_PASS" mariadb --protocol=TCP --connect-timeout=3 \
+        --host="$JANZU_DB_HOST" --port="$JANZU_DB_PORT" --user="$JANZU_DB_USER" "$@"
+}
 
 attempt=1
-while [ "$attempt" -le 60 ]; do
-    if mariadb --defaults-extra-file="$credentials_file" --connect-timeout=3 -e 'SELECT 1' >/dev/null 2>&1; then
+last_error=''
+while [ "$attempt" -le 30 ]; do
+    if last_error="$(db_client --database="$JANZU_DB_NAME" -Nse 'SELECT 1' 2>&1)"; then
         break
     fi
     sleep 2
     attempt=$((attempt + 1))
 done
 
-if [ "$attempt" -gt 60 ]; then
-    echo "[JANZU] MySQL no estuvo disponible después de 120 segundos; Apache continúa activo." >&2
+if [ "$attempt" -gt 30 ]; then
+    echo "[JANZU] No se pudo acceder a la base asignada después de 60 segundos." >&2
+    printf '[JANZU] Respuesta de MySQL: %s\n' "$last_error" >&2
     exit 1
 fi
 
-# La imagen oficial de MySQL crea su base inicial con otro nombre. Primero
-# conectamos al servidor sin seleccionar una base y creamos janzu si falta.
-mariadb --defaults-extra-file="$credentials_file" \
-    -e "CREATE DATABASE IF NOT EXISTS \`$JANZU_DB_NAME\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci"
-
-# CREATE TABLE IF NOT EXISTS e INSERT IGNORE conservan datos y hacen segura
-# la repetición al reiniciar el servicio.
-mariadb --defaults-extra-file="$credentials_file" "$JANZU_DB_NAME" < /var/www/html/database/janzu.sql
+# La cuenta de aplicación sólo necesita acceso a la base asignada por Railway.
+# Se omiten las sentencias locales CREATE DATABASE/USE; CREATE TABLE IF NOT
+# EXISTS e INSERT IGNORE mantienen segura la repetición sin borrar información.
+schema_file="$(mktemp)"
+trap 'rm -f "$schema_file"' EXIT HUP INT TERM
+sed -e '/^CREATE DATABASE IF NOT EXISTS janzu /d' \
+    -e '/^USE janzu;$/d' /var/www/html/database/janzu.sql > "$schema_file"
+db_client "$JANZU_DB_NAME" < "$schema_file"
 php /var/www/html/scripts/railway-bootstrap-admin.php
 echo "[JANZU] Esquema y cuenta inicial verificados."
+

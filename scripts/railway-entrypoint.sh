@@ -26,8 +26,9 @@ printf '[JANZU] MPM activo: '
 find /etc/apache2/mods-enabled -maxdepth 1 -name 'mpm_*.load' -printf '%f\n'
 apache2ctl configtest
 
-# Apache debe estar disponible de inmediato para que Railway complete su
-# healthcheck. La inicialización es idempotente y corre aparte del servidor.
-/usr/local/bin/janzu-db-init </dev/null &
+# La app consulta MySQL en la primera respuesta. Esperar la inicialización
+# evita anunciar una tienda vacía mientras el esquema todavía no existe.
+/usr/local/bin/janzu-db-init </dev/null
 
 exec apache2-foreground
+

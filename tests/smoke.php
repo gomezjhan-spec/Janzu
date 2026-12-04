@@ -69,10 +69,12 @@ $assert(is_string($dockerfileSource) && str_contains($dockerfileSource, 'a2enmod
 $assert(is_file(__DIR__ . '/../scripts/railway-entrypoint.sh') && is_file(__DIR__ . '/../health/index.php'), 'El despliegue debe exponer una verificación de salud y arrancar Apache.');
 $entrypointSource = file_get_contents(__DIR__ . '/../scripts/railway-entrypoint.sh');
 $assert(is_string($entrypointSource) && str_contains($entrypointSource, 'mpm_event.load') && str_contains($entrypointSource, 'apache2ctl configtest'), 'El inicio debe corregir y validar los módulos de Apache en tiempo de ejecución.');
-$assert(is_file(__DIR__ . '/../healthcheck') && trim((string) file_get_contents(__DIR__ . '/../healthcheck')) === 'ok', 'La comprobación de Railway debe ser estática e independiente de MySQL.');
+$assert(is_file(__DIR__ . '/../healthcheck') && trim((string) file_get_contents(__DIR__ . '/../healthcheck')) === 'ok', 'La ruta de salud de Railway debe responder un recurso sencillo.');
 $assert(is_file(__DIR__ . '/../scripts/railway-db-init.sh'), 'La inicialización de MySQL debe ejecutarse desde un script separado.');
 $dbInitSource = file_get_contents(__DIR__ . '/../scripts/railway-db-init.sh');
-$assert(is_string($dbInitSource) && str_contains($dbInitSource, 'CREATE DATABASE IF NOT EXISTS') && str_contains($dbInitSource, 'database/janzu.sql'), 'El inicio debe crear la base antes de importar el esquema.');
+$assert(is_string($dbInitSource) && str_contains($dbInitSource, 'MYSQL_PWD=') && str_contains($dbInitSource, 'database/janzu.sql') && str_contains($dbInitSource, "-e '/^USE janzu;$/d'"), 'El inicio debe importar el esquema en la base asignada sin exponer claves ni requerir permisos globales.');
+$assert(is_string($dbInitSource) && preg_match('/^\s*(?:db_client|mariadb)\b.*CREATE DATABASE/m', $dbInitSource) !== 1, 'El usuario de aplicación no debe requerir permiso para crear bases en el servidor.');
+$assert(is_string($entrypointSource) && strpos($entrypointSource, 'janzu-db-init') < strpos($entrypointSource, 'exec apache2-foreground'), 'Apache debe esperar a que el esquema esté listo antes de servir la tienda.');
 $railwayConfig = json_decode((string) file_get_contents(__DIR__ . '/../railway.json'), true);
 $assert(($railwayConfig['build']['builder'] ?? null) === 'DOCKERFILE' && ($railwayConfig['build']['dockerfilePath'] ?? null) === 'Dockerfile', 'Railway debe compilar el Dockerfile del proyecto de forma explícita.');
 $assert(($railwayConfig['deploy']['healthcheckPath'] ?? null) === '/healthcheck', 'Railway debe verificar el archivo de salud estático.');
@@ -86,3 +88,4 @@ if ($failures) {
 }
 
 echo "OK: $checks comprobaciones básicas pasaron.\n";
+
