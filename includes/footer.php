@@ -19,11 +19,11 @@
 </footer>
 
 <div class="drawer-backdrop" data-cart-backdrop data-cart-close></div>
-<aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title" aria-hidden="true" tabindex="-1" inert data-cart-drawer>
+<div class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title" aria-hidden="true" tabindex="-1" inert data-cart-drawer>
     <div class="drawer-header"><div><span class="eyebrow">JANZU / TU BOLSA</span><h2 id="cart-drawer-title">Tu selección</h2></div><button class="drawer-close" type="button" aria-label="Cerrar bolsa" data-cart-close>×</button></div>
     <div class="drawer-items" data-cart-drawer-items><p class="drawer-loading">Cargando tu bolsa…</p></div>
     <div class="drawer-footer"><div class="drawer-total"><span>Subtotal</span><strong data-cart-drawer-total>$0</strong></div><p>El envío se coordina al confirmar tu pedido.</p><a class="button button-dark button-full" href="<?= e(url('carrito.php')) ?>">Revisar bolsa <span aria-hidden="true">→</span></a><a class="drawer-continue" href="<?= e(url('tienda.php')) ?>">Seguir explorando</a></div>
-</aside>
+</div>
 <div class="toast" aria-live="polite" aria-atomic="true" data-toast></div>
 <script src="<?= e(url('assets/js/app.js')) ?>?v=<?= (int) filemtime(__DIR__ . '/../assets/js/app.js') ?>" defer></script>
 </body>

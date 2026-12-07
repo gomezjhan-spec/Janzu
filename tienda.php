@@ -94,7 +94,7 @@ require __DIR__ . '/includes/header.php';
     <div class="section-heading"><span class="catalog-result"><?= $totalProducts ?> <?= $totalProducts === 1 ? 'pieza' : 'piezas' ?></span>
         <?php if ($categorySlug !== '' || $search !== '' || $minPrice !== null || $maxPrice !== null || $inStock): ?><a class="text-link" href="<?= e(url('tienda.php')) ?>">Quitar filtros <span aria-hidden="true">×</span></a><?php endif; ?>
     </div>
-    <?php if ($products): ?><div class="product-grid"><?php foreach ($products as $product) { echo tarjeta($product); } ?></div>
+    <?php if ($products): ?><h2 class="visually-hidden">Piezas de la colección</h2><div class="product-grid"><?php foreach ($products as $product) { echo tarjeta($product); } ?></div>
     <?php else: ?><div class="empty-state"><span class="eyebrow">Sin resultados</span><h2>No encontramos esa selección.</h2><p>Prueba con otra búsqueda o quita los filtros para explorar todo el catálogo.</p><a class="button button-dark" href="<?= e(url('tienda.php')) ?>">Ver toda la colección</a></div><?php endif; ?>
 
     <?php if ($totalPages > 1): $queryArgs = $_GET; unset($queryArgs['pagina']); ?>

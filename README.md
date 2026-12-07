@@ -94,7 +94,7 @@ Abre una terminal de Laragon en la carpeta del proyecto y ejecuta:
 php tests/smoke.php
 ```
 
-El chequeo ejecuta 37 comprobaciones sobre salida, precios, rutas, CSRF, carrito, filtros, validaciones, configuración de Railway y almacenamiento de fotos. Los archivos PHP se validan con `php -l` y la sintaxis de JavaScript con `node --check assets/js/app.js`. En la prueba de navegador local se confirmó la carga del inicio, el detalle Morada Street, filtro por categoría/precio, actualización y retiro de bolsa, y mensajes específicos en acceso, registro y contacto. No se crearon cuentas, mensajes ni pedidos, ni se modificó inventario. Para la aceptación completa sigue los flujos de `tests/acceptance-checklist.md` en una base aislada.
+El chequeo ejecuta **40 comprobaciones** sobre salida, precios, rutas, CSRF, bolsa, filtros y validaciones. En la revisión del 6 de diciembre de 2026 también pasaron 20 archivos de sintaxis PHP, la sintaxis JavaScript y **80 comprobaciones de integración** sobre una copia temporal y aislada de MySQL. Se probaron registro, acceso, pedidos, permisos, inventario, paginación, administración y cargas JPG, PNG y WEBP. Inicio, catálogo, Morada Street, bolsa y panel se revisaron en Edge a 1440 × 900, 768 × 1024 y 390 × 844. El informe y las capturas están en `documentacion/Verificacion_Tecnica_2026-12-06.md` y `documentacion/evidencia/2026-12-06/`.
 
 Los recursos CSS y JavaScript llevan una versión derivada de su fecha de modificación para que el navegador aplique correcciones sin conservar archivos viejos en caché. El smoke test fija un directorio raíz y una ruta temporal de sesiones para ejecutarse desde CLI sin depender de Laragon.
 
@@ -102,7 +102,7 @@ Los recursos CSS y JavaScript llevan una versión derivada de su fecha de modifi
 
 La memoria completa del proyecto, alineada con las cinco etapas de la guía del curso, está en [`documentacion/PROYECTO_JANZU_DCIU.md`](documentacion/PROYECTO_JANZU_DCIU.md). Incluye planificación, requisitos funcionales y no funcionales, roles, casos de uso, historias de usuario, modelo de datos, estrategia de contenido UX, casos de prueba, manuales y matriz de correspondencia con la guía.
 
-Antes de entregar, completa nombres y fechas reales, y anexa evidencia auténtica de entrevistas, pruebas con personas, capturas por resolución/navegador y evaluación automática de accesibilidad. La memoria distingue esos pendientes de las funciones ya implementadas; no presenta resultados ficticios.
+La revisión técnica adjunta resultados reproducibles y capturas auténticas de Edge. Antes de afirmar aceptación académica, el equipo debe registrar entrevistas y pruebas con participantes reales, confirmar nombres/fechas/firma del acta, realizar la revisión manual de teclado/zoom/lector de pantalla y validar los navegadores que no estén disponibles en esta estación. No se presentan resultados ficticios.
 
 El protocolo ampliado de validación está en [`tests/acceptance-checklist.md`](tests/acceptance-checklist.md). Las acciones que cambian pedidos, inventario o cuentas se deben probar en una base aislada con respaldo.
 
@@ -110,7 +110,8 @@ El protocolo ampliado de validación está en [`tests/acceptance-checklist.md`](
 
 - [Datos de entrega en Word](documentacion/Datos_de_Entrega_JANZU.docx)
 - [Acta de entrega en PDF](documentacion/Acta_de_Entrega_JANZU.pdf)
-- [Registro de verificación técnica](documentacion/Verificacion_Tecnica_2026-12-03.md)
+- [Registro de verificación técnica](documentacion/Verificacion_Tecnica_2026-12-06.md)
+- [Capturas de aceptación por módulo y tamaño de pantalla](documentacion/evidencia/2026-12-06/README.md)
 
 ## Alcance del pago y el envío
 
@@ -129,4 +130,3 @@ database/              instalación y migraciones SQL
 includes/              componentes, sesión y funciones comunes
 tests/                 chequeos y lista de aceptación
 ```
-

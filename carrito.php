@@ -15,7 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($action === 'agregar') {
         $id = filter_var($_POST['id'] ?? null, FILTER_VALIDATE_INT) ?: 0;
         $quantity = filter_var($_POST['cantidad'] ?? 1, FILTER_VALIDATE_INT) ?: 0;
-        $query = db()->prepare('SELECT id, stock FROM productos WHERE id = ? AND activo = 1 LIMIT 1');
+        $query = db()->prepare('SELECT id, nombre, stock FROM productos WHERE id = ? AND activo = 1 LIMIT 1');
         $query->execute([$id]);
         $product = $query->fetch();
         if (!$product || (int) $product['stock'] < 1) {
@@ -25,13 +25,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             responder_carrito(false, 'Elige al menos una unidad.', 'producto.php?id=' . $id);
         }
         $current = (int) ($cart[$id] ?? 0);
-        $cart[$id] = min($current + $quantity, (int) $product['stock'], 99);
+        $maximum = min((int) $product['stock'], 99);
+        $requested = $current + $quantity;
+        $cart[$id] = min($requested, $maximum);
         $_SESSION['carrito'] = $cart;
+        if ($requested > $maximum) {
+            $message = $current >= $maximum
+                ? 'Ya tienes el máximo disponible de ' . $maximum . ' unidades de ' . $product['nombre'] . '.'
+                : 'Ajustamos ' . $product['nombre'] . ' a ' . $maximum . ' unidades, el máximo disponible.';
+            responder_carrito(true, $message, 'tienda.php');
+        }
         responder_carrito(true, 'Añadimos la gorra a tu bolsa.', 'tienda.php');
     }
 
     if ($action === 'actualizar') {
         $updates = $_POST['cant'] ?? [];
+        $limitedItems = [];
         if (isset($_POST['id'], $_POST['cantidad'])) {
             $updates[(int) $_POST['id']] = $_POST['cantidad'];
         }
@@ -46,18 +55,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     unset($cart[$id]);
                     continue;
                 }
-                $stockQuery = db()->prepare('SELECT stock FROM productos WHERE id = ? AND activo = 1 LIMIT 1');
+                $stockQuery = db()->prepare('SELECT nombre, stock FROM productos WHERE id = ? AND activo = 1 LIMIT 1');
                 $stockQuery->execute([$id]);
-                $stock = $stockQuery->fetchColumn();
-                if ($stock === false || (int) $stock < 1) {
+                $stockProduct = $stockQuery->fetch();
+                if (!$stockProduct || (int) $stockProduct['stock'] < 1) {
                     unset($cart[$id]);
                     continue;
                 }
-                $cart[$id] = min($quantity, (int) $stock, 99);
+                $maximum = min((int) $stockProduct['stock'], 99);
+                if ($quantity > $maximum) {
+                    $limitedItems[] = $stockProduct['nombre'] . ' (' . $maximum . ' unidades)';
+                }
+                $cart[$id] = min($quantity, $maximum);
             }
         }
         $_SESSION['carrito'] = $cart;
-        responder_carrito(true, 'Tu bolsa está actualizada.', 'carrito.php');
+        $message = $limitedItems
+            ? 'Ajustamos la cantidad al máximo disponible: ' . implode(', ', $limitedItems) . '.'
+            : 'Tu bolsa está actualizada.';
+        responder_carrito(true, $message, 'carrito.php');
     }
 
     if ($action === 'quitar') {

@@ -20,7 +20,7 @@ $categories = db()->query('SELECT * FROM categorias ORDER BY id')->fetchAll();
                 <a class="button button-outline" href="<?= e(url('nosotros.php')) ?>">Conoce JANZU</a>
             </div>
         </div>
-        <div class="hero-visual" aria-label="Gorras JANZU en azul y negro">
+        <div class="hero-visual" role="group" aria-label="Gorras JANZU en azul y negro">
             <figure class="hero-photo"><span class="hero-note">Everyday essentials · 01</span><img src="<?= e(url('assets/img/productos/la-azul.jpg')) ?>" alt="Gorra azul de visera plana" fetchpriority="high"><figcaption>Color con carácter</figcaption></figure>
             <figure class="hero-photo"><span class="hero-note">Everyday essentials · 02</span><img src="<?= e(url('assets/img/productos/ny-negra.jpg')) ?>" alt="Gorra negra de estilo urbano" fetchpriority="high"><figcaption>Clásicos de siempre</figcaption></figure>
         </div>

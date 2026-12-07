@@ -1,0 +1,24 @@
+{
+  "browser": "Microsoft Edge 158.0.4370.45",
+  "date": "2026-12-06",
+  "desktop": {
+    "dialog": "false",
+    "count": "2",
+    "items": "Morada Street\n\n$51.000 · $102.000\n\n−\n2\n+\n×",
+    "imageLoaded": true,
+    "drawerPrice": "$51.000 · $102.000",
+    "focus": "cart-drawer"
+  },
+  "escape": {
+    "hidden": "true",
+    "focusClass": "icon-link bag-link"
+  },
+  "mobile": {
+    "width": 390,
+    "docWidth": 390,
+    "rowCount": 1,
+    "product": "Morada Street",
+    "price": "$51.000",
+    "subtotal": "$102.000"
+  }
+}

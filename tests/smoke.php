@@ -89,4 +89,3 @@ if ($failures) {
 }
 
 echo "OK: $checks comprobaciones básicas pasaron.\n";
-

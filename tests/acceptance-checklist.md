@@ -4,45 +4,45 @@ Completa este protocolo sobre la versión que se entregará. Las pruebas que cre
 
 ## Registro de ejecución
 
-- Versión / commit: `[ ]`
-- Fecha y hora: `[ ]`
-- Responsable de prueba: `[ ]`
-- Sistema operativo: `[ ]`
-- PHP y extensiones: `[ ]`
-- MySQL/MariaDB: `[ ]`
-- Navegador y versión: `[ ]`
-- URL y tamaño de pantalla: `[ ]`
-- Base de pruebas / respaldo: `[ ]`
+- Versión / commit: revisión local JANZU del 2026-12-06; el SHA de publicación se registra en el historial de GitHub.
+- Fecha: 2026-12-06.
+- Responsable de prueba: ejecución técnica asistida; aceptación académica y firma del responsable pendientes.
+- Sistema operativo: Windows; la versión exacta no quedó registrada.
+- PHP y extensiones: PHP 8.3.31; PDO MySQL y mbstring funcionales en la sesión de prueba.
+- MySQL/MariaDB: MySQL 8.0.30 en una instancia temporal aislada, puerto 33306.
+- Navegador y versión: Microsoft Edge 158.0.4370.45.
+- URL y tamaño de pantalla: `http://127.0.0.1:8087/`; 1440 × 900, 768 × 1024 y 390 × 844.
+- Base de pruebas / respaldo: instancia desechable inicializada desde `database/janzu.sql`; no se tocó la base activa de Laragon.
 
 ## 4.1 Pruebas funcionales
 
 | ID | Módulo y escenario | Preparación y pasos | Respuesta esperada | Observado / veredicto |
 |---|---|---|---|---|
-| CP01 | Inicio | Abrir la página principal. | Cargan navegación, marca, destacados e imágenes sin avisos PHP. | `[ ]` |
-| CP02 | Búsqueda | Buscar un nombre que exista y luego una cadena sin coincidencia. | Coincidencias correctas; estado vacío con forma de continuar. | `[ ]` |
-| CP03 | Filtros | Combinar categoría, precio, disponibilidad y orden. | Cada resultado cumple filtros; el orden corresponde a selección. | `[ ]` |
-| CP04 | Paginación | Cargar suficientes productos y cambiar de página. | No hay mezcla de filtros y orden entre páginas; no hay error PDO. | `[ ]` |
-| CP05 | Detalle | Abrir producto activo, inexistente e inactivo. | Activo muestra datos; otros estados se manejan sin error técnico. | `[ ]` |
-| CP06 | Añadir a bolsa | Añadir desde tarjeta y detalle. | Contador aumenta por unidades; subtotal y bolsa coinciden. | `[ ]` |
-| CP07 | Límite de stock | Intentar añadir más unidades que las disponibles. | Sistema informa límite; no confirma unidades que no existen. | `[ ]` |
-| CP08 | Actualizar / quitar bolsa | Cambiar cantidades y eliminar un artículo. | Totales se recalculan; producto retirado desaparece. | `[ ]` |
-| CP09 | Visitante y pedido | Con sesión cerrada, preparar bolsa e intentar crear pedido. | Puede preparar la bolsa; se solicita autenticación para confirmar. | `[ ]` |
-| CP10 | Pedido válido | En base aislada, usar cliente, dirección y teléfono válidos. | Se registra pedido y detalle juntos; inventario disminuye una vez. | `[ ]` |
-| CP11 | Pedido inválido | Probar bolsa vacía, dirección corta, teléfono inválido y stock agotado. | Cada caso muestra motivo y no deja pedido parcial. | `[ ]` |
-| CP12 | Registro | Probar datos válidos, correo inválido y duplicado. | Válido crea cliente; inválidos se explican; correo duplicado no se inserta. | `[ ]` |
-| CP13 | Acceso / salida | Probar clave correcta e incorrecta; salir con token. | Acceso correcto asigna rol; error no revela existencia; salir cierra sesión. | `[ ]` |
-| CP14 | Perfil / contraseña | Guardar perfil; probar clave actual errada, confirmación distinta y clave válida. | Sólo datos válidos se guardan; la clave requiere validación actual. | `[ ]` |
-| CP15 | Cuenta e historial | Iniciar como cliente A y abrir pedidos; cambiar id o URL a pedido de cliente B. | Sólo se presentan pedidos propios. | `[ ]` |
-| CP16 | Contacto | Enviar campos válidos, correo mal formado y texto con etiquetas HTML. | Válido queda en mensajes; inválido se rechaza; HTML se muestra escapado. | `[ ]` |
-| CP17 | Acceso a administración | Abrir panel como visitante, cliente y administrador. | Sólo administrador autorizado ve datos y acciones del panel. | `[ ]` |
-| CP18 | Catálogo administrativo | Crear y editar producto; cambiar destacado/activo; probar errores de precio/stock. | Se guarda estado válido y el catálogo refleja activo/inactivo. | `[ ]` |
-| CP19 | Carga de imagen | Probar JPG, PNG, WEBP <=2 MB, extensión inválida y archivo >2 MB. | Sólo tipos válidos y tamaño admitido se guardan. | `[ ]` |
-| CP20 | Cambio de pedido | En base aislada, cancelar pedido y repetir cancelación. | Stock se reintegra una sola vez; estado coincide. | `[ ]` |
-| CP21 | Reapertura | Cancelar pedido, reducir stock y volver a confirmar. | No reabre sin stock; no deja valor negativo ni cambio parcial. | `[ ]` |
-| CP22 | Mensajes admin | Abrir mensaje y marcarlo leído. | Estado se actualiza; se mantiene el texto recibido. | `[ ]` |
-| CP23 | Foto Morada Street | Abrir `producto.php?id=6` y revisar tarjeta, detalle y bolsa. | Se muestra `morada-street.png`; imagen nítida, sin estirarse y asociada al producto correcto. | `[ ]` |
-| CP24 | Iconos de navegación | Revisar cabecera, bolsa, cuenta, panel, pestañas de cuenta, menú admin y pie en escritorio/móvil. | Los SVG mantienen tamaño y trazo; las etiquetas siguen claras y los iconos decorativos no duplican la lectura del lector de pantalla. | `[ ]` |
-| CP25 | Acciones superiores | Revisar cabecera como cliente y como admin en escritorio y móvil. | Cerrar sesión queda separado de cuenta; panel y bolsa mantienen espacio, orden y acceso legible. | `[ ]` |
+| CP01 | Inicio | Abrir la página principal. | Cargan navegación, marca, destacados e imágenes sin avisos PHP. | **Aprobado** · HTTP 200; Edge en tres tamaños; sin overflow ni errores PHP registrados. |
+| CP02 | Búsqueda | Buscar un nombre que exista y luego una cadena sin coincidencia. | Coincidencias correctas; estado vacío con forma de continuar. | **Aprobado** · “Morada” devuelve Morada Street; una búsqueda sin coincidencias muestra el estado vacío. |
+| CP03 | Filtros | Combinar categoría, precio, disponibilidad y orden. | Cada resultado cumple filtros; el orden corresponde a selección. | **Aprobado** · Adultos, $43.001–$50.000, disponible y menor precio: 3 resultados válidos. |
+| CP04 | Paginación | Cargar suficientes productos y cambiar de página. | No hay mezcla de filtros y orden entre páginas; no hay error PDO. | **Aprobado** · Con 13 productos: 12 en página 1 y 1 en página 2; conserva rango y orden. |
+| CP05 | Detalle | Abrir producto activo, inexistente e inactivo. | Activo muestra datos; otros estados se manejan sin error técnico. | **Aprobado** · Producto activo abre; id inexistente e inactivo regresan a colección sin error PHP. |
+| CP06 | Añadir a bolsa | Añadir desde tarjeta y detalle. | Contador aumenta por unidades; subtotal y bolsa coinciden. | **Parcial** · Se añadieron 2 unidades desde el detalle; la prueba desde tarjeta queda sin ejecutar. |
+| CP07 | Límite de stock | Intentar añadir más unidades que las disponibles. | Sistema informa límite; no confirma unidades que no existen. | **Aprobado** · Al añadir/editar 99 unidades, informa máximo 20 y limita la bolsa a 20. |
+| CP08 | Actualizar / quitar bolsa | Cambiar cantidades y eliminar un artículo. | Totales se recalculan; producto retirado desaparece. | **Parcial** · Actualizar a 0 retira el artículo; el total y el flujo de pedido coinciden. No se probó quitar con el botón dedicado. |
+| CP09 | Visitante y pedido | Con sesión cerrada, preparar bolsa e intentar crear pedido. | Puede preparar la bolsa; se solicita autenticación para confirmar. | **Aprobado** · Visitante conserva la bolsa y recibe el acceso antes de confirmar. |
+| CP10 | Pedido válido | En base aislada, usar cliente, dirección y teléfono válidos. | Se registra pedido y detalle juntos; inventario disminuye una vez. | **Aprobado** · Pedido, detalle y total $102.000 guardados; stock bajó 2 unidades. |
+| CP11 | Pedido inválido | Probar bolsa vacía, dirección corta, teléfono inválido y stock agotado. | Cada caso muestra motivo y no deja pedido parcial. | **Aprobado** · Los cuatro casos se rechazaron; ningún pedido parcial y el inventario quedó íntegro. |
+| CP12 | Registro | Probar datos válidos, correo inválido y duplicado. | Válido crea cliente; inválidos se explican; correo duplicado no se inserta. | **Aprobado** · Registro válido, formato de correo inválido y duplicado comprobados. |
+| CP13 | Acceso / salida | Probar clave correcta e incorrecta; salir con token. | Acceso correcto asigna rol; error no revela existencia; salir cierra sesión. | **Aprobado** · Clave incorrecta usa mensaje genérico; acceso válido y salida con CSRF funcionan. |
+| CP14 | Perfil / contraseña | Guardar perfil; probar clave actual errada, confirmación distinta y clave válida. | Sólo datos válidos se guardan; la clave requiere validación actual. | **Aprobado** · Perfil, clave actual incorrecta, confirmación distinta y nueva clave válida probados. |
+| CP15 | Cuenta e historial | Iniciar como cliente A y abrir pedidos; cambiar id o URL a pedido de cliente B. | Sólo se presentan pedidos propios. | **Aprobado** · Otro cliente no puede consultar el pedido del primero. |
+| CP16 | Contacto | Enviar campos válidos, correo mal formado y texto con etiquetas HTML. | Válido queda en mensajes; inválido se rechaza; HTML se muestra escapado. | **Aprobado** · Mensaje válido persistido; correo inválido rechazado sin guardar; `<script>` se escapa en el panel. |
+| CP17 | Acceso a administración | Abrir panel como visitante, cliente y administrador. | Sólo administrador autorizado ve datos y acciones del panel. | **Aprobado** · Visitante redirigido; cliente bloqueado; administrador ficticio abre el panel. |
+| CP18 | Catálogo administrativo | Crear y editar producto; cambiar destacado/activo; probar errores de precio/stock. | Se guarda estado válido y el catálogo refleja activo/inactivo. | **Aprobado** · Crear/editar, activar/desactivar y rechazar precio/stock inválidos. |
+| CP19 | Carga de imagen | Probar JPG, PNG, WEBP <=2 MB, extensión inválida y archivo >2 MB. | Sólo tipos válidos y tamaño admitido se guardan. | **Aprobado** · JPG/PNG/WEBP válidos aceptados; GIF/contenido falso y archivo >2 MB rechazados. |
+| CP20 | Cambio de pedido | En base aislada, cancelar pedido y repetir cancelación. | Stock se reintegra una sola vez; estado coincide. | **Aprobado** · Cancelar y repetir restituye exactamente el stock debido; no duplica el reintegro. |
+| CP21 | Reapertura | Cancelar pedido, reducir stock y volver a confirmar. | No reabre sin stock; no deja valor negativo ni cambio parcial. | **Aprobado** · Con stock suficiente reabre y reserva; sin stock conserva cancelado e inventario. |
+| CP22 | Mensajes admin | Abrir mensaje y marcarlo leído. | Estado se actualiza; se mantiene el texto recibido. | **Aprobado** · El mensaje temporal quedó marcado como leído. |
+| CP23 | Foto Morada Street | Abrir `producto.php?id=6` y revisar tarjeta, detalle y bolsa. | Se muestra `morada-street.png`; imagen nítida, sin estirarse y asociada al producto correcto. | **Parcial** · Detalle y bolsa con imagen nítida; falta captura visual de tarjeta en catálogo. |
+| CP24 | Iconos de navegación | Revisar cabecera, bolsa, cuenta, panel, pestañas de cuenta, menú admin y pie en escritorio/móvil. | Los SVG mantienen tamaño y trazo; las etiquetas siguen claras y los iconos decorativos no duplican la lectura del lector de pantalla. | **Parcial** · Inspección visual en cinco páginas y tres tamaños; lectura completa con lector de pantalla pendiente. |
+| CP25 | Acciones superiores | Revisar cabecera como cliente y como admin en escritorio y móvil. | Cerrar sesión queda separado de cuenta; panel y bolsa mantienen espacio, orden y acceso legible. | **Aprobado visual** · Espaciado y acciones visibles en Edge escritorio/móvil. |
 
 Para cada caso que no pase, registrar: paso reproducible, dato ficticio usado, resultado actual, resultado esperado, captura anonimizada, severidad, responsable y corrección vinculada a versión.
 
@@ -50,64 +50,74 @@ Para cada caso que no pase, registrar: paso reproducible, dato ficticio usado, r
 
 Enviar cada formulario vacío y probar un correo inválido, una contraseña demasiado corta y una confirmación distinta. El mensaje debe nombrar el dato que requiere atención, aparecer junto al control, ser anunciado por tecnología de asistencia y desaparecer al corregir el valor.
 
+**Resultado 2026-12-06:** se probaron correo inválido en registro y contacto, teléfono/dirección del pedido, clave actual errada y confirmación distinta; cada respuesta nombra el dato que debe corregirse. El JavaScript agrega `role="alert"`, `aria-invalid` y `aria-describedby` al error y lo retira cuando el campo vuelve a ser válido. No se probó cada campo vacío ni se confirmó el anuncio con lector de pantalla; por eso el caso permanece parcial.
+
 ### CP27. Lectura de precios
 
 Revisar el precio en una tarjeta, en una ficha de producto, en la bolsa y en la bolsa lateral, en escritorio y móvil. Debe tener mayor presencia y no desbordar el diseño.
+
+**Resultado 2026-12-06:** precio de ficha, bolsa lateral y bolsa con Morada Street mostrados y sin desborde en las capturas. Falta comparar el precio en tarjeta con los otros contextos.
 
 ### CP28. Filtros de precio en pesos enteros
 
 Probar límites como `$43.001` y `$50.000`, junto con categoría y orden. Ambos valores deben aceptarse como enteros y los resultados deben quedar dentro del rango aplicado.
 
+**Resultado 2026-12-06:** aprobado en Edge: valores 43001 y 50000 con categoría Adultos, disponibilidad y orden menor a mayor devolvieron 3 piezas dentro del rango.
+
 ### CP29. Actualización de recursos
 
 Después de cambiar CSS o JavaScript, recargar una página ya visitada. El navegador debe recibir la versión actual de los archivos y reflejar el cambio sin borrar manualmente toda la caché.
 
+**Resultado 2026-12-06:** la página entrega versión de recurso derivada de `filemtime`; el humo y la carga de recursos pasaron. La secuencia de cambiar y recargar un recurso en una misma sesión no se midió.
+
 ## 4.2 Validación de enlaces
 
-- [ ] Inicio → Tienda, Nosotros y Contacto.
-- [ ] Producto → detalle → añadir a bolsa.
-- [ ] Bolsa lateral → página de bolsa y seguir explorando.
-- [ ] Registro ↔ Entrar; salir y retorno a navegación pública.
-- [ ] Mi cuenta → perfil e historial.
-- [ ] Administración → resumen, productos, pedidos, clientes y mensajes.
-- [ ] Paginación mantiene búsqueda, filtros y orden.
-- [ ] Fotos y recursos CSS/JS responden sin 404.
-- [ ] Registrar URL, página de origen, código HTTP, resultado y fecha: `[ ]`.
+- [x] Inicio → Tienda, Nosotros y Contacto; 29 destinos internos sin respuestas inesperadas.
+- [x] Producto → detalle → añadir a bolsa; Morada Street y dos unidades verificadas.
+- [x] Bolsa lateral → página de bolsa; conteo, imagen y subtotal `$102.000`; teclado Escape cierra y devuelve el foco.
+- [x] Registro ↔ Entrar; salir y retorno a navegación pública.
+- [x] Mi cuenta → perfil e historial.
+- [x] Administración → resumen, productos, pedidos, clientes y mensajes.
+- [x] Paginación conserva rango y orden con 13 resultados temporales.
+- [x] Fotos, CSS y JavaScript responden; no se detectaron respuestas inesperadas.
+- [x] Revisión fechada 2026-12-06; el detalle de destinos está en `documentacion/evidencia/2026-12-06/enlaces.json`.
 
 ## 4.3 Validación de resolución y reflujo
 
 | Viewport | Inicio | Catálogo | Detalle | Bolsa | Administración | Desplazamiento horizontal |
 |---|---|---|---|---|---|---|
-| 1440 x 900 | `[ ]` | `[ ]` | `[ ]` | `[ ]` | `[ ]` | `[ ]` |
-| 768 x 1024 | `[ ]` | `[ ]` | `[ ]` | `[ ]` | `[ ]` | `[ ]` |
-| 390 x 844 | `[ ]` | `[ ]` | `[ ]` | `[ ]` | `[ ]` | `[ ]` |
+| 1440 x 900 | Aprobado | Aprobado | Aprobado | Aprobado | Aprobado | No |
+| 768 x 1024 | Aprobado | Aprobado | Aprobado | Aprobado | Aprobado | No |
+| 390 x 844 | Aprobado | Aprobado | Aprobado | Aprobado | Aprobado | No |
 
-Adjunta captura PNG por vista, con navegador, fecha y URL. Revisa además zoom 200 %, orientación vertical y lectura por teclado.
+Capturas PNG Edge 158.0.4370.45, fecha 2026-12-06, con viewport y URL, en `documentacion/evidencia/2026-12-06/`. La orientación comprobada fue vertical para tableta y móvil. Zoom real al 200 % no probado; Escape y retorno de foco de la bolsa sí.
 
 ## 4.4 Validación de navegadores
 
 | Navegador | Versión / fecha | Flujos revisados | Incidencias / resultado |
 |---|---|---|---|
-| Chrome | `[ ]` | `[ ]` | `[ ]` |
-| Edge | `[ ]` | `[ ]` | `[ ]` |
-| Firefox | `[ ]` | `[ ]` | `[ ]` |
+| Chrome | No instalado | No probado | Sin resultado |
+| Edge | 158.0.4370.45 · 2026-12-06 | Inicio, catálogo, detalle, bolsa, panel; cinco módulos en tres viewports | Sin desbordamiento horizontal en las vistas registradas |
+| Firefox | No instalado | No probado | Sin resultado |
 
 ## 4.5 Validación de seguridad
 
-- [ ] Rutas de administración protegidas por rol.
-- [ ] Formularios POST rechazan token CSRF ausente o inválido.
-- [ ] Salidas escapan texto introducido por usuario.
-- [ ] Consultas usan parámetros preparados; validar filtros y orden recibidos.
-- [ ] Contraseñas se almacenan con hash y no aparecen en el panel.
-- [ ] Carga de archivo valida contenido y tamaño.
-- [ ] Pedido y cancelación respetan stock con transacción.
-- [ ] Repositorio no contiene credenciales, claves, archivos de configuración local ni datos personales reales.
-- [ ] Mensajes visibles no muestran consultas SQL, stack traces o rutas del servidor.
-- [ ] Describir entorno y capturas de revisión sin usar datos sensibles: `[ ]`.
+- [x] Rutas de administración protegidas por rol: visitante y cliente bloqueados; admin habilitado.
+- [x] Formularios POST rechazan token CSRF ausente (HTTP 419).
+- [x] Salidas escapan texto introducido por usuario (`<script>` en mensaje).
+- [x] Consultas usan parámetros preparados; filtros y orden se validaron con valores reales.
+- [x] Contraseñas se prueban con hash y nunca se mostraron en las páginas de administración.
+- [x] Carga de archivo valida contenido y tamaño: JPG/PNG/WEBP aceptados; GIF/contenido falso y >2 MB rechazados.
+- [x] Pedido, cancelación y reapertura respetan stock y transacción, incluido inventario insuficiente.
+- [x] Base temporal aislada y usuario ficticio; no se usaron datos reales ni credenciales de producción.
+- [x] No se hallaron errores fatales, warnings, notices, SQL ni stack traces visibles en la revisión local.
+- [x] Evidencia y entorno detallados en `documentacion/Verificacion_Tecnica_2026-12-06.md`.
 
 ## 4.6 Evaluación de usabilidad
 
 Realiza las tareas con personas voluntarias y consentimiento informado. Registra códigos anónimos (P01, P02...), no nombres ni correos en el informe.
+
+**Estado:** sin participantes humanos en esta verificación. No se inventan tiempos, consentimiento ni opiniones; el equipo debe completar esta sección con personas reales.
 
 | Tarea | Éxito sin ayuda | Tiempo | Error / retroceso | Dificultad 1-5 | Comentario anónimo |
 |---|---|---|---|---|---|
@@ -125,12 +135,14 @@ La guía solicita anexar resultados de W3C/TAW3/Cynthia Says. Ejecutar el valida
 
 | Evaluador | URL de prueba / fecha | Errores | Advertencias | Archivo adjunto |
 |---|---|---:|---:|---|
-| `[W3C / TAW3 / Cynthia Says]` | `[ ]` | `[ ]` | `[ ]` | `[ ]` |
+| W3C Nu Validator | `/`, `/tienda.php`, `/producto.php?id=6` · 2026-12-06 | 0 en cada página | 0 en cada página | `documentacion/Verificacion_Tecnica_2026-12-06.md` |
+
+W3C respondió HTTP 503 al solicitar bolsa, contacto, marca, acceso y registro; esas rutas no se cuentan como validadas.
 
 ## Veredicto de aceptación
 
-- Casos aprobados: `[ ]` / `[ ]`.
-- Casos fallidos y defectos abiertos: `[ ]`.
-- Riesgo aceptado / limitaciones: `[ ]`.
+- Casos aprobados en la prueba de integración aislada: 80 / 80. Los estados de CP01–CP29 están indicados por separado en cada fila.
+- Casos manuales parciales/no ejecutados: indicados en cada fila; principales pendientes: archivos, varias entradas inválidas, navegadores, zoom/teclado/lector y pruebas con personas.
+- Riesgo aceptado / limitaciones: las pruebas humanas y firma del acta no se pueden simular; Chrome/Firefox y cinco rutas W3C quedaron sin resultado en este entorno.
 - Responsable y firma: `[ ]`.
 - Fecha de aceptación: `[ ]`.

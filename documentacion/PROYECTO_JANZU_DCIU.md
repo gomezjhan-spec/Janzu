@@ -595,27 +595,27 @@ La interfaz común carga los activos y controles compartidos. El catálogo consu
 
 ### 4.1 Módulos y casos de prueba
 
-Ejecutar mutaciones de pedidos, stock y usuarios sólo en una base de prueba con respaldo. Los registros siguientes describen respuesta esperada; completar “resultado observado”, fecha, navegador, probador y evidencia cuando se ejecute cada prueba.
+Ejecutar mutaciones de pedidos, stock y usuarios sólo en una base de prueba con respaldo. La matriz vigente de ejecución, con resultados observados y veredictos por escenario, es `tests/acceptance-checklist.md` (CP01–CP29). La siguiente tabla conserva la cobertura de diseño inicial; sus nombres de módulo no reemplazan los códigos de la matriz vigente.
 
-| Código / módulo | Caso | Datos y precondición | Pasos | Resultado esperado |
+| Módulo | Caso | Datos y precondición | Pasos | Resultado esperado |
 |---|---|---|---|---|
-| CP01 Catálogo | Búsqueda coincidente | Catálogo con al menos un producto cuyo nombre coincida. | Abrir tienda, buscar texto conocido, enviar. | Muestra coincidencias y mantiene texto de búsqueda. |
-| CP02 Catálogo | Sin coincidencias | Texto que no aparece. | Buscar una cadena aleatoria. | Estado vacío claro; no hay error PHP/SQL; se puede limpiar filtro. |
-| CP03 Catálogo | Filtros y paginación | Al menos 13 productos activos para varias páginas. | Aplicar categoría, precio, stock y orden; pasar página. | Conteo y orden coherentes; filtros se conservan. |
-| CP04 Bolsa | Añadir una unidad | Producto activo con stock > 0 y token vigente. | Añadir desde tarjeta y desde detalle. | Contador y cantidades aumentan; permanece en el flujo. |
-| CP05 Bolsa | Superar el stock | Producto con stock conocido. | Enviar cantidad mayor al disponible. | La operación se rechaza o limita; nunca muestra cantidad no disponible como confirmada. |
-| CP06 Pedido | Cliente y dirección válidos | Cuenta cliente, bolsa disponible y datos de prueba. | Confirmar pedido y revisar historial/admin. | Pedido, líneas, total e inventario quedan sincronizados. |
-| CP07 Pedido | Inventario insuficiente / fallo | Base aislada; reducir stock antes de confirmar o provocar error controlado. | Enviar pedido. | Se revierte la transacción; no hay pedido parcial ni stock negativo. |
-| CP08 Cuenta | Registro duplicado | Correo existente en base de prueba. | Enviar registro con correo repetido. | Mensaje claro; no se duplica usuario. |
-| CP09 Seguridad | Rol cliente abre admin | Sesión cliente válida. | Solicitar `admin/index.php`. | Acceso denegado o redirigido sin datos del panel. |
-| CP10 Seguridad | Token CSRF ausente | Sesión de prueba. | Enviar POST sin token a una acción protegida. | Rechazo seguro; ningún dato cambia. |
-| CP11 Admin | Cargar imagen permitida | Cuenta admin; JPG/PNG/WEBP válido de menos de 2 MB. | Subir en producto. | Imagen se almacena y se muestra asociada al producto. |
-| CP12 Admin | Archivo no permitido | Cuenta admin; SVG/PDF o archivo >2 MB. | Intentar subir. | Rechazo y mensaje útil; no se sirve el archivo. |
-| CP13 Pedidos | Cancelación repetida | Pedido pendiente, stock conocido. | Cancelar; repetir transición de cancelado. | Stock se devuelve una sola vez y queda el estado correcto. |
-| CP14 Pedidos | Reapertura sin stock | Pedido cancelado; stock menor a las unidades requeridas. | Cambiar a estado activo. | Transición rechazada sin stock negativo ni cambio parcial. |
-| CP15 Contacto | Mensaje válido | Campos con datos de prueba. | Enviar formulario y revisar admin. | Mensaje guardado y marcado inicialmente como no leído. |
+| Catálogo | Búsqueda coincidente | Catálogo con al menos un producto cuyo nombre coincida. | Abrir tienda, buscar texto conocido, enviar. | Muestra coincidencias y mantiene texto de búsqueda. |
+| Catálogo | Sin coincidencias | Texto que no aparece. | Buscar una cadena aleatoria. | Estado vacío claro; no hay error PHP/SQL; se puede limpiar filtro. |
+| Catálogo | Filtros y paginación | Al menos 13 productos activos para varias páginas. | Aplicar categoría, precio, stock y orden; pasar página. | Conteo y orden coherentes; filtros se conservan. |
+| Bolsa | Añadir una unidad | Producto activo con stock > 0 y token vigente. | Añadir desde tarjeta y desde detalle. | Contador y cantidades aumentan; permanece en el flujo. |
+| Bolsa | Superar el stock | Producto con stock conocido. | Enviar cantidad mayor al disponible. | La operación se rechaza o limita; nunca muestra cantidad no disponible como confirmada. |
+| Pedido | Cliente y dirección válidos | Cuenta cliente, bolsa disponible y datos de prueba. | Confirmar pedido y revisar historial/admin. | Pedido, líneas, total e inventario quedan sincronizados. |
+| Pedido | Inventario insuficiente / fallo | Base aislada; reducir stock antes de confirmar o provocar error controlado. | Enviar pedido. | Se revierte la transacción; no hay pedido parcial ni stock negativo. |
+| Cuenta | Registro duplicado | Correo existente en base de prueba. | Enviar registro con correo repetido. | Mensaje claro; no se duplica usuario. |
+| Seguridad | Rol cliente abre admin | Sesión cliente válida. | Solicitar `admin/index.php`. | Acceso denegado o redirigido sin datos del panel. |
+| Seguridad | Token CSRF ausente | Sesión de prueba. | Enviar POST sin token a una acción protegida. | Rechazo seguro; ningún dato cambia. |
+| Admin | Cargar imagen permitida | Cuenta admin; JPG/PNG/WEBP válido de menos de 2 MB. | Subir en producto. | Imagen se almacena y se muestra asociada al producto. |
+| Admin | Archivo no permitido | Cuenta admin; SVG/PDF o archivo >2 MB. | Intentar subir. | Rechazo y mensaje útil; no se sirve el archivo. |
+| Pedidos | Cancelación repetida | Pedido pendiente, stock conocido. | Cancelar; repetir transición de cancelado. | Stock se devuelve una sola vez y queda el estado correcto. |
+| Pedidos | Reapertura sin stock | Pedido cancelado; stock menor a las unidades requeridas. | Cambiar a estado activo. | Transición rechazada sin stock negativo ni cambio parcial. |
+| Contacto | Mensaje válido | Campos con datos de prueba. | Enviar formulario y revisar admin. | Mensaje guardado y marcado inicialmente como no leído. |
 
-**Ficha de ejecución por caso:** código `[ ]`; versión `[ ]`; fecha y hora `[ ]`; sistema `[ ]`; navegador/versión `[ ]`; responsable de prueba `[ ]`; precondiciones `[ ]`; datos de entrada `[ ]`; pasos `[ ]`; esperado `[ ]`; observado `[ ]`; coincide `[Sí/No]`; evidencia/captura `[ ]`; defectos `[ ]`; veredicto `[Aprobado/Reprobado/Pendiente]`; observaciones `[ ]`.
+**Ficha de ejecución por caso:** código, entorno, navegador, precondiciones, datos ficticios, pasos, resultado esperado y observado, veredicto y evidencia están registrados en `tests/acceptance-checklist.md`. Completar allí cualquier ejecución adicional para mantener una sola matriz de resultados.
 
 #### 4.1.1 Pruebas automatizadas reproducibles
 
@@ -637,17 +637,19 @@ Registrar salida y versión de PHP con la entrega. Las pruebas automatizadas no 
 
 | Verificación | Resultado disponible | Límite |
 |---|---|---|
-| `php -l` en archivos PHP | 17 archivos revisados con PHP 8.3.31; todos pasaron. | Es verificación de sintaxis, no de conexión ni de flujo web. |
-| `php tests/smoke.php` | Resultado actual: `OK: 24 comprobaciones básicas pasaron.` | Chequeo ligero de funciones y contratos; no crea pedidos reales. |
-| Sintaxis de `assets/js/app.js` | `node --check` terminó sin errores. | No reemplaza pruebas interactivas del menú y bolsa en navegador. |
-| Navegador local en Laragon | Inicio, Morada Street, filtro de adultos con `$43.001-$50.000`, agregar/actualizar/quitar bolsa y validación vacía de acceso, registro y contacto pasaron en recorrido de solo lectura. | No equivale a compra integral; no se crearon registros ni se cambió inventario. |
-| Pedido que altera inventario | No ejecutado durante esta actualización. | Ejecutarlo sólo en una base de prueba aislada, nunca sobre datos activos. |
+| Sintaxis PHP | 20 archivos con PHP 8.3.31; 0 errores. | La sintaxis no sustituye pruebas de todos los entornos del curso. |
+| `php tests/smoke.php` | `OK: 40 comprobaciones básicas pasaron.` | Pruebas locales de contratos, rutas, precios, formularios y seguridad. |
+| Sintaxis JavaScript | `node --check assets/js/app.js`: aprobada. | No reemplaza pruebas con lector de pantalla. |
+| Integración PHP/MySQL | 80 de 80 comprobaciones aprobadas en una copia temporal aislada de `database/janzu.sql`. Se probaron registro, permisos, límites de bolsa, pedido/inventario, paginación, contraseñas, formatos de imagen, perfil, contacto y panel. | Los datos fueron ficticios y la instancia de integración estuvo aislada de la base activa de Laragon. |
+| Enlaces y recursos internos | 29 destinos revisados; 0 respuestas inesperadas. | La sesión anónima sólo ve las rutas públicas; las rutas privadas se comprobaron aparte con visitante/cliente. |
+| Edge y reflujo | 15 capturas de cinco páginas/módulos a 1440 × 900, 768 × 1024 y 390 × 844, más tres vistas de la bolsa con producto; 18 PNG en total y sin desbordamiento horizontal en esas vistas. | No equivale a prueba de zoom real al 200 %. |
+| W3C Nu Validator | Inicio, catálogo y detalle Morada Street: 0 errores y 0 advertencias cada uno. | El servicio respondió HTTP 503 para cinco rutas adicionales; teclado, contraste y lector de pantalla siguen sin revisión manual. |
 
-Las pruebas automatizadas corresponden a la misma copia sincronizada con las carpetas de Laragon. Antes de certificar aceptación completa, registrar operaciones que cambian datos, revisión en otros navegadores y resoluciones, pruebas con personas y evaluación externa de accesibilidad.
+La prueba de stock detectó y corrigió un mensaje insuficiente al limitar la cantidad pedida: ahora informa el producto y el máximo disponible, tanto al añadir como al editar. El informe fechado y las capturas están en `documentacion/Verificacion_Tecnica_2026-12-06.md` y `documentacion/evidencia/2026-12-06/`.
 
 ### 4.2 Validación de enlaces
 
-Probar enlaces de cabecera, pie, migas, detalle de producto, paginación, acceso, registro, cuenta y panel. Para cada enlace anotar URL, página origen, respuesta HTTP y resultado esperado. Comprobar también rutas de imágenes y hojas de estilo. En enlaces externos registrar si abren el destino previsto; evitar destinos de ejemplo en el material final.
+En la revisión del 6 de diciembre se recorrieron 29 destinos internos de páginas y recursos: no hubo respuestas inesperadas. El registro está en `documentacion/evidencia/2026-12-06/enlaces.json`. Las páginas privadas se comprobaron separadamente con sesión anónima y de cliente; el panel administrativo se abrió con un usuario ficticio de la base temporal.
 
 ### 4.3 Validación de resolución
 
@@ -657,28 +659,19 @@ Probar enlaces de cabecera, pie, migas, detalle de producto, paginación, acceso
 | 768 px | Tableta | Navegación adaptable, productos y formularios mantienen lectura. |
 | 390 px | Móvil | Menú, filtros, bolsa, acciones y errores no causan desplazamiento horizontal. |
 
-Para la entrega, adjuntar capturas PNG con viewport, navegador, fecha y página visible. Revisar zoom 200 % y reflujo de texto, no sólo el tamaño por defecto.
+Las quince capturas de la matriz y tres capturas adicionales de la bolsa con Morada Street están en `documentacion/evidencia/2026-12-06/`. El ancho del documento no superó el viewport en las quince comprobaciones. El zoom real al 200 % y el reflujo de texto bajo ese zoom quedan sin medir.
 
 ### 4.4 Validación de navegadores
 
 | Navegador objetivo | Estado a registrar |
 |---|---|
-| Google Chrome actual | Versión `[ ]`; fecha `[ ]`; páginas y tareas probadas `[ ]`; defectos `[ ]`. |
-| Microsoft Edge actual | Versión `[ ]`; fecha `[ ]`; páginas y tareas probadas `[ ]`; defectos `[ ]`. |
-| Mozilla Firefox actual | Versión `[ ]`; fecha `[ ]`; páginas y tareas probadas `[ ]`; defectos `[ ]`. |
+| Microsoft Edge | 158.0.4370.45, 2026-12-06; inicio, catálogo filtrado, Morada Street, bolsa y panel en 1440 × 900, 768 × 1024 y 390 × 844; sin desbordamiento horizontal. |
+| Google Chrome | No está instalado en el entorno; no probado. |
+| Mozilla Firefox | No está instalado en el entorno; no probado. |
 
 ### 4.5 Validación de seguridad
 
-- Acceso al panel con cuenta cliente y sesión cerrada.
-- POST de escritura con token CSRF ausente o inválido.
-- Prueba de salida HTML con texto `<script>` en campos de nombre/mensaje.
-- Correo repetido y contraseñas inválidas.
-- Rutas de imágenes, tipo real y límites de tamaño.
-- Inventario concurrente/insuficiente y repetición de cancelación.
-- Revisión del repositorio para confirmar que no contiene contraseña, `database.local.php` ni secretos de proveedor.
-- Comprobar que errores visibles no muestran SQL, stack trace o rutas privadas.
-
-Registrar entorno y datos ficticios; no probar cargas maliciosas contra una instancia pública ni almacenar muestras con datos personales reales.
+Se verificó el acceso al panel con visitante, cliente y administrador ficticio; el rechazo de POST sin CSRF; el escape de texto HTML; las consultas preparadas; los errores de acceso y registro; los formatos y límites de carga de imágenes; la integridad de inventario al crear, cancelar y reabrir pedidos; y el aislamiento de pedidos por cliente. No se encontraron errores PHP ni stack traces visibles en el registro de la instancia de prueba. Las pruebas de escritura se realizaron con datos ficticios y una base temporal aislada, sin usar credenciales reales.
 
 ### 4.6 Evaluación del prototipo y test de usabilidad
 
@@ -755,13 +748,13 @@ Para actualizar una instalación existente, respaldar primero y ejecutar en orde
 | Código fuente | Carpeta completa del proyecto JANZU y repositorio Git. |
 | Datos de entrega | Datos_de_Entrega_JANZU.docx, con los siete módulos y los dos recursos solicitados. |
 | Acta de entrega | Acta_de_Entrega_JANZU.pdf, con módulos, enlaces, alcance y campos de firma. |
-| Verificación técnica | Verificacion_Tecnica_2026-12-03.md, con resultados de sintaxis y prueba automatizada. |
+| Verificación técnica | Verificacion_Tecnica_2026-12-06.md, con sintaxis, humo, integración, enlaces, W3C y alcance exacto. |
 | Base de datos | `database/janzu.sql` y carpeta `database/migrations/`. |
 | Pruebas automatizadas | `tests/smoke.php` y salida de ejecución adjunta por el estudiante. |
 | Casos manuales | `tests/acceptance-checklist.md` y sección 4 de este documento. |
 | Entrevistas | Formatos diligenciados, anonimización y consentimiento; completar después de realizarlas. |
-| Capturas | Inicio, catálogo, producto, bolsa, acceso, cuenta, panel; incluir viewport y fecha. |
-| Accesibilidad | Informe generado por evaluador automático y revisión manual de teclado/contraste/lector de pantalla; adjuntar el resultado real. |
+| Capturas | Quince capturas Edge de inicio, catálogo, detalle, bolsa y administración en tres viewports, más tres vistas con Morada Street en la bolsa; `documentacion/evidencia/2026-12-06/`. |
+| Accesibilidad | W3C Nu sin errores en tres páginas; resultados adicionales de Nu no disponibles por HTTP 503. Revisión manual de teclado/contraste/lector de pantalla pendiente. |
 | Entrega parcial | Ficha del módulo, requerimientos asociados, historia, flujo y evidencia capturada. |
 
 ### Bibliografía
@@ -799,23 +792,23 @@ Para actualizar una instalación existente, respaldar primero y ejecutar en orde
 | 2.12 Investigación, contenido UX, heurísticas e inclusión | 2.12 | Estrategia y manual incluidos; validar con participantes. |
 | 2.13 Bocetos, wireframes y mockups | 2.13 | Jerarquía propuesta; adjuntar capturas de la versión real. |
 | 3.1–3.4 Desarrollo, casos, base, código e integración | 3 | Relación con módulos, SQL y estructura implementada. |
-| 4.1 Casos de prueba y ficha | 4.1 | CP01–CP15 y plantilla; llenar resultados reales. |
-| 4.2 Enlaces | 4.2 | Plan de comprobación; registrar respuestas reales. |
-| 4.3 Resoluciones | 4.3 | Matriz 1440/768/390 px; añadir capturas y resultados. |
-| 4.4 Navegadores | 4.4 | Matriz Chrome/Edge/Firefox; registrar versiones probadas. |
-| 4.5 Seguridad | 4.5 | Lista técnica de controles y pruebas. |
-| 4.6 Usabilidad | 4.6 | Protocolo, tareas y métricas; ejecutar con personas. |
+| 4.1 Casos de prueba y ficha | 4.1 | 80 comprobaciones de integración aprobadas en MySQL aislado; el checklist separa escenarios cubiertos y parciales. |
+| 4.2 Enlaces | 4.2 | 29 destinos internos sin respuestas inesperadas; resultado en JSON. |
+| 4.3 Resoluciones | 4.3 | 18 capturas Edge: 15 de la matriz en 1440/768/390 px y 3 vistas de bolsa con producto; sin desbordamiento horizontal. Zoom 200 % pendiente. |
+| 4.4 Navegadores | 4.4 | Edge registrado; Chrome y Firefox no instalados, por lo que no probados. |
+| 4.5 Seguridad | 4.5 | CSRF, rol, escape XSS, transacciones, historial y cargas JPG/PNG/WEBP/GIF inválido probados. |
+| 4.6 Usabilidad | 4.6 | Tareas y formato documentados; participantes y resultados humanos pendientes. |
 | 5.1 Mantenimiento | 5.1 | Frecuencias, roles y respaldos. |
 | 5.2 Documentación del usuario | 5.2 | Guía de compra, cuenta y contacto. |
 | 5.3 Manual del sistema | 5.3 | Instalación, configuración y soporte local. |
-| Anexos: librerías, código, evaluación automática y bibliografía | Anexos y bibliografía | Código y bibliografía listos; anexar salida automática real y capturas. |
-| Datos de entrega y funcionamiento | Ficha de entrega | Campos listos; completar estudiante, fecha y evidencia final. |
+| Anexos: librerías, código, evaluación automática y bibliografía | Anexos y bibliografía | Código/bibliografía y capturas listas; W3C validó tres páginas, y las demás requieren reintento cuando el servicio esté disponible. |
+| Datos de entrega y funcionamiento | Ficha de entrega | Documentos listos; nombres del responsable/docente, fecha de recepción y firmas deben ser confirmados por las personas correspondientes. |
 
-### Pendientes antes de entregar al docente
+### Acciones humanas necesarias para la aceptación académica
 
-1. Sustituir los campos `[Completar]` por nombres, fechas, equipo real y responsables.
-2. Realizar las entrevistas o registrar explícitamente el alcance académico si no son requeridas para esta entrega.
-3. Ejecutar las pruebas con la versión final, capturar resultados y adjuntar capturas fechadas.
-4. Probar al menos los tres tamaños de pantalla y navegadores indicados; anotar versiones y defectos.
-5. Ejecutar la evaluación automática de HTML/accesibilidad solicitada por el curso y anexar el reporte sin inventar resultados.
-6. Hacer una copia de seguridad antes de ejecutar casos que creen pedidos o alteren inventario.
+1. Realizar y documentar entrevistas y pruebas de usabilidad con participantes reales, con su consentimiento y datos anonimizados.
+2. Completar nombres/roles del equipo, calendario real del curso, destinatario, fecha de recepción y firmas del acta.
+3. Ejecutar la revisión manual de teclado, contraste, zoom 200 % y lector de pantalla; la automatización W3C no cubre esos criterios.
+4. Validar en Chrome y Firefox cuando estén disponibles. En esta estación sólo está instalado Edge.
+5. Reintentar W3C en bolsa, contacto, marca, acceso y registro cuando el servicio deje de responder HTTP 503; adjuntar ese resultado real.
+6. Probar el flujo de foto del producto desde la tarjeta hasta la bolsa y anexar la captura específica de tarjeta; la carga JPG/PNG/WEBP válida y los rechazos de GIF, contenido falso y archivo grande ya se probaron en la base aislada.
