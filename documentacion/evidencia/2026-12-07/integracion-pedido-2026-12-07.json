@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-07",
+  "environment": "PHP 8.3.31 y MySQL 8.0.30 desechable; cuenta y datos de QA ficticios",
+  "admin": {
+    "loginSucceeded": true,
+    "adminPageHttpStatus": 200
+  },
+  "catalogCard": {
+    "route": "/tienda.php?q=Morada",
+    "product": "Morada Street",
+    "productId": 6,
+    "priceCop": 51000,
+    "cardScreenshot": "catalogo-tarjeta-morada-street.png"
+  },
+  "addToBag": {
+    "cardFormPresent": true,
+    "httpStatus": 200,
+    "ok": true,
+    "quantity": 1,
+    "subtotalCop": 51000,
+    "interaction": "POST equivalente al formulario AJAX; no se registró clic físico en la tarjeta"
+  },
+  "removeFromBag": {
+    "dedicatedRemoveButtonRendered": true,
+    "httpStatus": 200,
+    "ok": true,
+    "quantityAfter": 0,
+    "subtotalAfterCop": 0,
+    "emptyStateDisplayed": true,
+    "interaction": "POST equivalente al botón dedicado; no se registró clic físico en el botón"
+  },
+  "order": {
+    "createdInTemporaryDatabase": true,
+    "orderCountAfterTest": 1,
+    "orderItemCountAfterTest": 1,
+    "productStockBefore": 20,
+    "productStockAfter": 19,
+    "visibleInCustomerOrderHistory": true,
+    "addressAndPhone": "Ficticios"
+  },
+  "productionDatabaseTouched": false
+}

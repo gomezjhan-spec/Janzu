@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-07",
+  "browser": "Microsoft Edge 158.0.4370.45",
+  "route": "/auth/registro.php",
+  "emptyRequiredFields": ["nombre", "email", "password"],
+  "requiredFieldCount": 3,
+  "eachFieldHasSpecificMessage": true,
+  "eachFieldSetsAriaInvalid": true,
+  "eachMessageUsesRoleAlert": true,
+  "screenshot": "validacion-registro-campos-vacios.png",
+  "limitations": "No se verificó el anuncio con lector de pantalla ni cada campo de todos los formularios."
+}

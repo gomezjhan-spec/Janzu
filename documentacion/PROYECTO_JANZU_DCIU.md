@@ -645,7 +645,7 @@ Registrar salida y versión de PHP con la entrega. Las pruebas automatizadas no 
 | Edge y reflujo | 15 capturas de cinco páginas/módulos a 1440 × 900, 768 × 1024 y 390 × 844, más tres vistas de la bolsa con producto; 18 PNG en total y sin desbordamiento horizontal en esas vistas. | No equivale a prueba de zoom real al 200 %. |
 | W3C Nu Validator | Inicio, catálogo y detalle Morada Street: 0 errores y 0 advertencias cada uno. | El servicio respondió HTTP 503 para cinco rutas adicionales; teclado, contraste y lector de pantalla siguen sin revisión manual. |
 
-La prueba de stock detectó y corrigió un mensaje insuficiente al limitar la cantidad pedida: ahora informa el producto y el máximo disponible, tanto al añadir como al editar. El informe fechado y las capturas están en `documentacion/Verificacion_Tecnica_2026-12-06.md` y `documentacion/evidencia/2026-12-06/`.
+La prueba de stock detectó y corrigió un mensaje insuficiente al limitar la cantidad pedida: ahora informa el producto y el máximo disponible, tanto al añadir como al editar. La comprobación posterior probó en una segunda base desechable el acceso administrativo, el alta y retiro de Morada Street en la bolsa, la creación del pedido y su aparición en la cuenta; también verificó el cambio de versión del CSS en la misma sesión. El registro más reciente está en `documentacion/Verificacion_Tecnica_2026-12-07.md` y `documentacion/evidencia/2026-12-07/`.
 
 ### 4.2 Validación de enlaces
 
@@ -659,7 +659,7 @@ En la revisión del 6 de diciembre se recorrieron 29 destinos internos de págin
 | 768 px | Tableta | Navegación adaptable, productos y formularios mantienen lectura. |
 | 390 px | Móvil | Menú, filtros, bolsa, acciones y errores no causan desplazamiento horizontal. |
 
-Las quince capturas de la matriz y tres capturas adicionales de la bolsa con Morada Street están en `documentacion/evidencia/2026-12-06/`. El ancho del documento no superó el viewport en las quince comprobaciones. El zoom real al 200 % y el reflujo de texto bajo ese zoom quedan sin medir.
+Las quince capturas de la matriz y tres capturas adicionales de la bolsa con Morada Street están en `documentacion/evidencia/2026-12-06/`. El ancho del documento no superó el viewport en las quince comprobaciones. El 7 de diciembre se agregó una captura de la tarjeta Morada Street y otra de la validación vacía del registro, en `documentacion/evidencia/2026-12-07/`. El zoom real al 200 % y el reflujo de texto bajo ese zoom quedan sin medir.
 
 ### 4.4 Validación de navegadores
 
@@ -748,12 +748,12 @@ Para actualizar una instalación existente, respaldar primero y ejecutar en orde
 | Código fuente | Carpeta completa del proyecto JANZU y repositorio Git. |
 | Datos de entrega | Datos_de_Entrega_JANZU.docx, con los siete módulos y los dos recursos solicitados. |
 | Acta de entrega | Acta_de_Entrega_JANZU.pdf, con módulos, enlaces, alcance y campos de firma. |
-| Verificación técnica | Verificacion_Tecnica_2026-12-06.md, con sintaxis, humo, integración, enlaces, W3C y alcance exacto. |
+| Verificación técnica | Verificacion_Tecnica_2026-12-07.md complementa el registro del 6 de diciembre con pedido, bolsa, acceso admin, validación de registro y cambio de versión de CSS. |
 | Base de datos | `database/janzu.sql` y carpeta `database/migrations/`. |
 | Pruebas automatizadas | `tests/smoke.php` y salida de ejecución adjunta por el estudiante. |
 | Casos manuales | `tests/acceptance-checklist.md` y sección 4 de este documento. |
 | Entrevistas | Formatos diligenciados, anonimización y consentimiento; completar después de realizarlas. |
-| Capturas | Quince capturas Edge de inicio, catálogo, detalle, bolsa y administración en tres viewports, más tres vistas con Morada Street en la bolsa; `documentacion/evidencia/2026-12-06/`. |
+| Capturas | Quince capturas Edge de inicio, catálogo, detalle, bolsa y administración en tres viewports, más tres vistas con Morada Street en la bolsa (`2026-12-06`); tarjeta y formulario de registro (`2026-12-07`). |
 | Accesibilidad | W3C Nu sin errores en tres páginas; resultados adicionales de Nu no disponibles por HTTP 503. Revisión manual de teclado/contraste/lector de pantalla pendiente. |
 | Entrega parcial | Ficha del módulo, requerimientos asociados, historia, flujo y evidencia capturada. |
 

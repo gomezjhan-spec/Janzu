@@ -94,7 +94,7 @@ Abre una terminal de Laragon en la carpeta del proyecto y ejecuta:
 php tests/smoke.php
 ```
 
-El chequeo ejecuta **40 comprobaciones** sobre salida, precios, rutas, CSRF, bolsa, filtros y validaciones. En la revisión del 6 de diciembre de 2026 también pasaron 20 archivos de sintaxis PHP, la sintaxis JavaScript y **80 comprobaciones de integración** sobre una copia temporal y aislada de MySQL. Se probaron registro, acceso, pedidos, permisos, inventario, paginación, administración y cargas JPG, PNG y WEBP. Inicio, catálogo, Morada Street, bolsa y panel se revisaron en Edge a 1440 × 900, 768 × 1024 y 390 × 844. El informe y las capturas están en `documentacion/Verificacion_Tecnica_2026-12-06.md` y `documentacion/evidencia/2026-12-06/`.
+El chequeo ejecuta **40 comprobaciones** sobre salida, precios, rutas, CSRF, bolsa, filtros y validaciones. En la revisión del 6 de diciembre de 2026 también pasaron 20 archivos de sintaxis PHP, la sintaxis JavaScript y **80 comprobaciones de integración** sobre una copia temporal y aislada de MySQL. El 7 de diciembre se comprobó además el acceso administrativo, el alta y retiro de Morada Street en la bolsa, un pedido visible en la cuenta, la validación vacía del registro y el cambio de versión de CSS en la misma sesión, todo con datos ficticios y una segunda base desechable. La matriz Edge de cinco páginas y tres tamaños corresponde al 6 de diciembre; la tarjeta de Morada y el formulario vacío tienen capturas del 7 de diciembre. Ver `documentacion/Verificacion_Tecnica_2026-12-07.md` y las carpetas `documentacion/evidencia/2026-12-06/` y `documentacion/evidencia/2026-12-07/`.
 
 Los recursos CSS y JavaScript llevan una versión derivada de su fecha de modificación para que el navegador aplique correcciones sin conservar archivos viejos en caché. El smoke test fija un directorio raíz y una ruta temporal de sesiones para ejecutarse desde CLI sin depender de Laragon.
 
@@ -111,7 +111,9 @@ El protocolo ampliado de validación está en [`tests/acceptance-checklist.md`](
 - [Datos de entrega en Word](documentacion/Datos_de_Entrega_JANZU.docx)
 - [Acta de entrega en PDF](documentacion/Acta_de_Entrega_JANZU.pdf)
 - [Registro de verificación técnica](documentacion/Verificacion_Tecnica_2026-12-06.md)
+- [Pruebas finales de flujo de pedido](documentacion/Verificacion_Tecnica_2026-12-07.md)
 - [Capturas de aceptación por módulo y tamaño de pantalla](documentacion/evidencia/2026-12-06/README.md)
+- [Evidencia adicional de pruebas finales](documentacion/evidencia/2026-12-07/README.md)
 
 ## Alcance del pago y el envío
 
