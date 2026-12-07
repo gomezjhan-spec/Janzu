@@ -90,11 +90,27 @@ INSERT IGNORE INTO categorias (id, nombre, slug, descripcion) VALUES
 INSERT IGNORE INTO productos (id, categoria_id, nombre, descripcion, precio, stock, color, destacado, activo, imagen) VALUES
     (1, 1, 'Clásica Índigo', 'Silueta de visera curva en gabardina de algodón con un tono índigo fácil de combinar. Su cierre posterior regulable permite un ajuste cómodo para acompañarte en recorridos, planes al aire libre y días de sol.', 45000, 29, '#1e3a8a', 1, 1, 'la-azul.jpg'),
     (2, 1, 'Urbana Negra', 'Una pieza de visera plana y corona estructurada para sumar un gesto urbano a tus combinaciones. El ajuste tipo snapback facilita graduarla y llevarla cómoda durante el día.', 52000, 25, '#111827', 1, 1, 'la-negra.jpg'),
-    (3, 1, 'Deportiva Aire', 'Diseñada para los días activos, combina una estructura ligera con paneles que permiten mayor circulación de aire. La banda interior ayuda a mantener una sensación cómoda durante caminatas y actividades cotidianas.', 48000, 40, '#0ea5e9', 0, 1, NULL),
-    (4, 1, 'Trucker Arena', 'El frente estructurado conserva la forma y los paneles posteriores de malla favorecen la ventilación. Su tono arena aporta un acabado sobrio que funciona con prendas claras y oscuras.', 44000, 22, '#d6b98c', 0, 1, NULL),
-    (5, 2, 'Fucsia Neón', 'Una silueta llamativa en fucsia con bordado frontal y ajuste regulable. El acabado aporta un punto de color a combinaciones sencillas y está pensado para destacar sin perder comodidad.', 49000, 18, '#e91e8c', 1, 1, NULL),
+    (3, 1, 'Deportiva Aire', 'Diseñada para los días activos, combina una estructura ligera con paneles que permiten mayor circulación de aire. La banda interior ayuda a mantener una sensación cómoda durante caminatas y actividades cotidianas.', 48000, 40, '#0ea5e9', 0, 1, 'deportiva-aire.png'),
+    (4, 1, 'Trucker Arena', 'El frente estructurado conserva la forma y los paneles posteriores de malla favorecen la ventilación. Su tono arena aporta un acabado sobrio que funciona con prendas claras y oscuras.', 44000, 22, '#d6b98c', 0, 1, 'trucker-arena.png'),
+    (5, 2, 'Fucsia Neón', 'Una silueta llamativa en fucsia con bordado frontal y ajuste regulable. El acabado aporta un punto de color a combinaciones sencillas y está pensado para destacar sin perder comodidad.', 49000, 18, '#e91e8c', 1, 1, 'fucsia-neon.png'),
     (6, 2, 'Morada Street', 'Visera plana, tono morado profundo y costuras reforzadas para una pieza urbana que mantiene su forma. El cierre ajustable permite adaptarla a diferentes preferencias de uso.', 51000, 20, '#33264a', 1, 1, 'morada-street.png'),
-    (7, 2, 'Verde Lima', 'Una gorra ligera de cinco paneles con un tono verde lima que aporta energía a tu conjunto. Su correa posterior permite graduar el ajuste para llevarla durante tus planes diarios.', 46000, 15, '#84cc16', 0, 1, NULL),
-    (8, 3, 'Mini Sol', 'Pensada para acompañar a los más pequeños, combina algodón suave, visera flexible y cierre de velcro para ajustar con facilidad. Una opción práctica para paseos, juegos y días al aire libre.', 32000, 35, '#f59e0b', 1, 1, NULL),
-    (9, 3, 'Mini Cielo', 'Una pieza infantil de tela fresca y tacto ligero, creada para sumar sombra y comodidad durante las actividades al aire libre. Su sistema regulable facilita encontrar un ajuste apropiado.', 33000, 28, '#38bdf8', 0, 1, NULL),
-    (10, 3, 'Mini Coral', 'Tamaño infantil, tono coral y costuras interiores suaves para ayudar a evitar roces. Una gorra cómoda y sencilla de ajustar para acompañar las salidas y los juegos de cada día.', 31000, 24, '#fb7185', 0, 1, NULL);
+    (7, 2, 'Verde Lima', 'Una gorra ligera de cinco paneles con un tono verde lima que aporta energía a tu conjunto. Su correa posterior permite graduar el ajuste para llevarla durante tus planes diarios.', 46000, 15, '#84cc16', 0, 1, 'verde-lima.png'),
+    (8, 3, 'Mini Sol', 'Pensada para acompañar a los más pequeños, combina algodón suave, visera flexible y cierre de velcro para ajustar con facilidad. Una opción práctica para paseos, juegos y días al aire libre.', 32000, 35, '#f59e0b', 1, 1, 'mini-sol.png'),
+    (9, 3, 'Mini Cielo', 'Una pieza infantil de tela fresca y tacto ligero, creada para sumar sombra y comodidad durante las actividades al aire libre. Su sistema regulable facilita encontrar un ajuste apropiado.', 33000, 28, '#38bdf8', 0, 1, 'mini-cielo.png'),
+    (10, 3, 'Mini Coral', 'Tamaño infantil, tono coral y costuras interiores suaves para ayudar a evitar roces. Una gorra cómoda y sencilla de ajustar para acompañar las salidas y los juegos de cada día.', 31000, 24, '#fb7185', 0, 1, 'mini-coral.png');
+
+
+-- Completa imágenes faltantes sin reemplazar fotografías que ya haya elegido el administrador.
+UPDATE productos
+SET imagen = CASE id
+    WHEN 3 THEN 'deportiva-aire.png'
+    WHEN 4 THEN 'trucker-arena.png'
+    WHEN 5 THEN 'fucsia-neon.png'
+    WHEN 7 THEN 'verde-lima.png'
+    WHEN 8 THEN 'mini-sol.png'
+    WHEN 9 THEN 'mini-cielo.png'
+    WHEN 10 THEN 'mini-coral.png'
+    ELSE imagen
+END
+WHERE id IN (3, 4, 5, 7, 8, 9, 10)
+  AND (imagen IS NULL OR TRIM(imagen) = '');
