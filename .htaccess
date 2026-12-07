@@ -1,2 +1,6 @@
 Options -Indexes
 DirectoryIndex index.php
+
+# Endpoint independiente de la base de datos para el healthcheck de Railway.
+RewriteEngine On
+RewriteRule ^healthcheck/?$ health.php [L]
