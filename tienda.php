@@ -45,23 +45,21 @@ if ($inStock) {
 }
 $whereSql = implode(' AND ', $where);
 
-$countQuery = db()->prepare("SELECT COUNT(*) FROM productos p JOIN categorias c ON c.id = p.categoria_id WHERE $whereSql");
-$countQuery->execute($params);
-$totalProducts = (int) $countQuery->fetchColumn();
-$totalPages = max(1, (int) ceil($totalProducts / $perPage));
-$page = min($page, $totalPages);
-$offset = ($page - 1) * $perPage;
 $productsQuery = db()->prepare(
     "SELECT p.*, c.nombre AS categoria FROM productos p JOIN categorias c ON c.id = p.categoria_id " .
-    "WHERE $whereSql ORDER BY {$orders[$sort]} LIMIT ? OFFSET ?"
+    "WHERE $whereSql ORDER BY {$orders[$sort]}"
 );
 foreach ($params as $index => $value) {
     $productsQuery->bindValue($index + 1, $value);
 }
-$productsQuery->bindValue(count($params) + 1, $perPage, PDO::PARAM_INT);
-$productsQuery->bindValue(count($params) + 2, $offset, PDO::PARAM_INT);
 $productsQuery->execute();
-$products = $productsQuery->fetchAll();
+$allProducts = $productsQuery->fetchAll();
+$allProducts = productos_unicos_por_familia_color($allProducts);
+$totalProducts = count($allProducts);
+$totalPages = max(1, (int) ceil($totalProducts / $perPage));
+$page = min($page, $totalPages);
+$offset = ($page - 1) * $perPage;
+$products = array_slice($allProducts, $offset, $perPage);
 
 $selectedCategory = null;
 foreach ($categories as $category) {

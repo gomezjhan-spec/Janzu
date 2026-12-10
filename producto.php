@@ -11,7 +11,13 @@ if (!$product) {
     aviso('Esa gorra no está disponible en este momento.', 'error');
     ir('tienda.php');
 }
-$titulo = $product['nombre'];
+$family = familia_color_producto($product);
+$variants = $family !== null ? variantes_color_producto($product) : [];
+if (!$variants) {
+    $family = null;
+}
+$currentColor = $family !== null ? nombre_color_producto($product) : '';
+$titulo = $family !== null ? $family['nombre'] . ' · ' . $currentColor : $product['nombre'];
 require __DIR__ . '/includes/header.php';
 ?>
 <section class="shell section">
@@ -20,9 +26,21 @@ require __DIR__ . '/includes/header.php';
         <div class="product-detail-visual"><?= foto($product) ?></div>
         <div class="product-detail-copy">
             <span class="eyebrow">JANZU / <?= e($product['categoria']) ?></span>
-            <h1><?= e($product['nombre']) ?></h1>
+            <h1><?= e($family['nombre'] ?? $product['nombre']) ?></h1>
             <div class="product-detail-price"><span><?= dinero($product['precio']) ?></span><small>Pesos colombianos (COP)</small></div>
-            <p class="product-description"><?= nl2br(e($product['descripcion'])) ?></p>
+            <?php if ($family !== null): ?>
+                <div class="product-variant-detail">
+                    <span class="product-variant-current">Color: <strong><?= e($currentColor) ?></strong></span>
+                    <div class="product-variant-options" aria-label="Elige un color">
+                        <?php foreach ($variants as $variant): $variantColor = nombre_color_producto($variant); $selectedVariant = (int) $variant['id'] === (int) $product['id']; ?>
+                            <a class="product-variant-option<?= $selectedVariant ? ' selected' : '' ?>" href="<?= e(url('producto.php?id=' . (int) $variant['id'])) ?>" aria-label="<?= e('Elegir color ' . $variantColor) ?>" <?= $selectedVariant ? 'aria-current="page"' : '' ?>>
+                                <span class="product-variant-dot" style="--swatch:<?= e(color_hex_producto($variant)) ?>"></span><span><?= e($variantColor) ?></span>
+                            </a>
+                        <?php endforeach; ?>
+                    </div>
+                </div>
+            <?php endif; ?>
+            <p class="product-description"><?= nl2br(e($family['descripcion'] ?? $product['descripcion'])) ?></p>
             <?php if ((int) $product['stock'] > 0): ?>
                 <span class="stock-state">Disponible · <?= (int) $product['stock'] ?> unidades</span>
                 <form class="add-product-form" method="post" action="<?= e(url('carrito.php')) ?>" data-cart-add>

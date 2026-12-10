@@ -5,8 +5,9 @@ require __DIR__ . '/includes/header.php';
 
 $featured = db()->query(
     "SELECT p.*, c.nombre AS categoria FROM productos p JOIN categorias c ON c.id = p.categoria_id " .
-    "WHERE p.activo = 1 ORDER BY p.destacado DESC, p.id DESC LIMIT 6"
+    "WHERE p.activo = 1 ORDER BY p.destacado DESC, p.id DESC"
 )->fetchAll();
+$featured = array_slice(productos_unicos_por_familia_color($featured), 0, 6);
 $categories = db()->query('SELECT * FROM categorias ORDER BY id')->fetchAll();
 ?>
 <section class="hero">

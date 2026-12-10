@@ -228,10 +228,93 @@ function foto(array $product, string $class = ''): string
         e($product['nombre'] ?? 'JANZU') . '" loading="lazy" width="640" height="480">';
 }
 
+function familia_color_producto(array $product): ?array
+{
+    $id = (int) ($product['id'] ?? 0);
+    if (!in_array($id, [8, 9, 10], true)) {
+        return null;
+    }
+
+    return [
+        'key' => 'mini',
+        'ids' => [8, 9, 10],
+        'nombre' => 'Mini',
+        'descripcion' => 'Una gorra infantil de silueta clásica, con visera flexible y ajuste cómodo. Disponible en amarillo, azul cielo y coral.',
+    ];
+}
+
+function nombre_color_producto(array $product): string
+{
+    return match ((int) ($product['id'] ?? 0)) {
+        8 => 'Amarillo',
+        9 => 'Azul cielo',
+        10 => 'Coral',
+        default => (string) ($product['nombre'] ?? 'Color'),
+    };
+}
+
+function color_hex_producto(array $product): string
+{
+    $color = strtolower(trim((string) ($product['color'] ?? '')));
+    return preg_match('/^#[0-9a-f]{6}$/', $color) ? $color : '#d8d0c4';
+}
+
+function productos_unicos_por_familia_color(array $products): array
+{
+    $unique = [];
+    $seenFamilies = [];
+
+    foreach ($products as $product) {
+        $family = familia_color_producto($product);
+        if ($family !== null) {
+            if (isset($seenFamilies[$family['key']])) {
+                continue;
+            }
+            $seenFamilies[$family['key']] = true;
+        }
+        $unique[] = $product;
+    }
+
+    return $unique;
+}
+
+function variantes_color_producto(array $product): array
+{
+    $family = familia_color_producto($product);
+    if ($family === null) {
+        return [];
+    }
+
+    $placeholders = implode(',', array_fill(0, count($family['ids']), '?'));
+    $query = db()->prepare(
+        'SELECT p.*, c.nombre AS categoria FROM productos p ' .
+        'JOIN categorias c ON c.id = p.categoria_id ' .
+        "WHERE p.activo = 1 AND p.id IN ($placeholders) ORDER BY p.id"
+    );
+    $query->execute($family['ids']);
+    return $query->fetchAll();
+}
+
 function tarjeta(array $product): string
 {
+    $family = familia_color_producto($product);
+    $variants = $family !== null ? variantes_color_producto($product) : [];
+    if ($family !== null && $variants) {
+        $product = $variants[0];
+        $product['nombre'] = $family['nombre'];
+        $product['descripcion'] = $family['descripcion'];
+    } elseif (!$variants) {
+        $family = null;
+    }
+
     $id = (int) $product['id'];
-    $stock = (int) $product['stock'];
+    $stock = $family !== null
+        ? array_sum(array_map(static fn(array $variant): int => (int) $variant['stock'], $variants))
+        : (int) $product['stock'];
+    $price = $family !== null
+        ? min(array_map(static fn(array $variant): int => (int) $variant['precio'], $variants))
+        : (int) $product['precio'];
+
     $html = '<article class="product-card">';
     $html .= '<a class="product-image" href="' . e(url('producto.php?id=' . $id)) . '">';
     $html .= foto($product);
@@ -244,6 +327,18 @@ function tarjeta(array $product): string
     $html .= '</a><div class="product-info">';
     $html .= '<div class="product-category">' . e($product['categoria'] ?? 'Colección') . '</div>';
     $html .= '<a class="product-title" href="' . e(url('producto.php?id=' . $id)) . '"><h3>' . e($product['nombre']) . '</h3></a>';
+
+    if ($family !== null) {
+        $html .= '<div class="product-variant-preview" aria-label="Colores disponibles">';
+        foreach ($variants as $variant) {
+            $colorName = nombre_color_producto($variant);
+            $html .= '<a class="product-variant-swatch" href="' . e(url('producto.php?id=' . (int) $variant['id'])) . '" aria-label="' . e('Ver Mini color ' . $colorName) . '" title="' . e($colorName) . '">';
+            $html .= '<span class="product-variant-dot" style="--swatch:' . e(color_hex_producto($variant)) . '"></span></a>';
+        }
+        $colorCount = count($variants);
+        $html .= '<span class="product-variant-count">' . $colorCount . ' ' . ($colorCount === 1 ? 'color' : 'colores') . '</span></div>';
+    }
+
     if (!empty($product['descripcion'])) {
         $description = trim((string) $product['descripcion']);
         if (mb_strlen($description) > 118) {
@@ -251,8 +346,10 @@ function tarjeta(array $product): string
         }
         $html .= '<p class="product-copy">' . e($description) . '</p>';
     }
-    $html .= '<div class="product-buy"><strong>' . dinero($product['precio']) . '</strong>';
-    if ($stock > 0) {
+    $html .= '<div class="product-buy"><strong>' . ($family !== null ? 'Desde ' : '') . dinero($price) . '</strong>';
+    if ($family !== null) {
+        $html .= '<a class="button button-small" href="' . e(url('producto.php?id=' . $id)) . '">Elegir color</a>';
+    } elseif ($stock > 0) {
         $html .= '<form method="post" action="' . e(url('carrito.php')) . '" data-cart-add>' . csrf_campo();
         $html .= '<input type="hidden" name="accion" value="agregar"><input type="hidden" name="id" value="' . $id . '">';
         $html .= '<input type="hidden" name="cantidad" value="1"><button class="button button-small" type="submit">Añadir</button></form>';
