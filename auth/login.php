@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/../includes/funciones.php';
 $email = '';
+$passwordError = '';
 if (usuario()) {
     ir(usuario()['rol'] === 'admin' ? 'admin/index.php' : 'cliente/index.php');
 }
@@ -24,7 +25,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         aviso('Hola, ' . $account['nombre'] . '. Ya estás dentro de JANZU.');
         ir($account['rol'] === 'admin' ? 'admin/index.php' : 'cliente/index.php');
     }
-    aviso('El correo o la contraseña no coinciden. Revisa tus datos e inténtalo de nuevo.', 'error');
+    $passwordError = 'El correo o la contraseña no coinciden. Revisa tus datos e inténtalo de nuevo.';
 }
 
 $titulo = 'Iniciar sesión';
@@ -35,7 +36,7 @@ require __DIR__ . '/../includes/header.php';
     <form method="post" class="form-card">
         <?= csrf_campo() ?>
         <div class="form-field"><label for="email">Correo electrónico</label><input id="email" type="email" name="email" value="<?= e($email) ?>" autocomplete="email" maxlength="150" data-required-message="Escribe el correo electrónico asociado a tu cuenta." required></div>
-        <div class="form-field"><label for="password">Contraseña</label><input id="password" type="password" name="password" autocomplete="current-password" required></div>
+        <div class="form-field"><label for="password">Contraseña</label><input id="password" type="password" name="password" autocomplete="current-password" aria-invalid="<?= $passwordError !== '' ? 'true' : 'false' ?>" <?= $passwordError !== '' ? 'aria-describedby="password-error"' : '' ?> required><?php if ($passwordError !== ''): ?><p id="password-error" class="field-error" role="alert"><?= e($passwordError) ?></p><?php endif; ?></div>
         <button class="button button-dark" type="submit">Entrar a mi cuenta <span aria-hidden="true">→</span></button>
         <p class="form-links">¿Aún no tienes cuenta? <a href="<?= e(url('auth/registro.php')) ?>">Crea una aquí.</a></p>
     </form>
