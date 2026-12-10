@@ -115,19 +115,19 @@ Capturas PNG Edge 158.0.4370.45, fecha 2026-12-06, con viewport y URL, en `docum
 
 ## 4.6 Evaluación de usabilidad
 
-Realiza las tareas con personas voluntarias y consentimiento informado. Registra códigos anónimos (P01, P02...), no nombres ni correos en el informe.
+**Estado:** no se realizaron pruebas con participantes humanos para esta versión. No se inventan sesiones, consentimiento, tiempos ni opiniones. Los nombres de Jhan Gomez, Antonella Insuasti y Juan Daniel identifican al equipo del proyecto, no a participantes.
 
-**Estado:** sin participantes humanos en esta verificación. No se inventan tiempos, consentimiento ni opiniones; el equipo debe completar esta sección con personas reales.
+**Recorridos técnicos que sí cuentan con evidencia:**
 
-| Tarea | Éxito sin ayuda | Tiempo | Error / retroceso | Dificultad 1-5 | Comentario anónimo |
-|---|---|---|---|---|---|
-| Encontrar una gorra por categoría y precio | `[ ]` | `[ ]` | `[ ]` | `[ ]` | `[ ]` |
-| Interpretar detalle, disponibilidad y precio | `[ ]` | `[ ]` | `[ ]` | `[ ]` | `[ ]` |
-| Añadir unidades y explicar subtotal | `[ ]` | `[ ]` | `[ ]` | `[ ]` | `[ ]` |
-| Identificar datos necesarios para crear pedido | `[ ]` | `[ ]` | `[ ]` | `[ ]` | `[ ]` |
-| Encontrar el historial de pedidos | `[ ]` | `[ ]` | `[ ]` | `[ ]` | `[ ]` |
+| Tarea | Resultado técnico observado | Evidencia |
+|---|---|---|
+| Encontrar una gorra por categoría y precio | 3 resultados válidos con filtros de Adultos, rango de precio, disponibilidad y orden ascendente. | `documentacion/Verificacion_Tecnica_2026-12-06.md` |
+| Interpretar detalle, disponibilidad y precio | Tarjeta de Morada Street con foto y precio verificada. | `documentacion/evidencia/2026-12-07/catalogo-tarjeta-morada-street.png` |
+| Añadir unidades y explicar el subtotal | 2 unidades y subtotal `$102.000`; Escape cierra la bolsa y devuelve el foco; vista móvil 390 px. | `documentacion/evidencia/2026-12-06/interaccion-bolsa.json` y capturas |
+| Crear un pedido con datos ficticios | El pedido se guardó y el stock pasó de 20 a 19 en una base aislada. | `documentacion/evidencia/2026-12-07/integracion-pedido-2026-12-07.json` |
+| Encontrar el historial de pedidos | El pedido de prueba aparece en la cuenta ficticia. | `documentacion/Verificacion_Tecnica_2026-12-07.md` |
 
-Participante `[P__]`; fecha `[ ]`; dispositivo y navegador `[ ]`; consentimiento `[ ]`; observaciones `[ ]`; cambio priorizado `[ ]`.
+Estos resultados son verificaciones técnicas, no pruebas de usabilidad con usuarios. No se midieron finalización sin ayuda, tiempos, dificultad ni satisfacción.
 
 ## Evaluación automática del sitio
 
@@ -142,7 +142,4 @@ W3C respondió HTTP 503 al solicitar bolsa, contacto, marca, acceso y registro; 
 ## Veredicto de aceptación
 
 - Casos aprobados en la prueba de integración aislada: 80 / 80. Los estados de CP01–CP29 están indicados por separado en cada fila.
-- Casos manuales parciales/no ejecutados: indicados en cada fila; principales pendientes: archivos, varias entradas inválidas, navegadores, zoom/teclado/lector y pruebas con personas.
-- Riesgo aceptado / limitaciones: las pruebas humanas y firma del acta no se pueden simular; Chrome/Firefox y cinco rutas W3C quedaron sin resultado en este entorno.
-- Responsable y firma: `[ ]`.
-- Fecha de aceptación: `[ ]`.
+- Casos manuales parciales/no ejecutados: indicados en cada fila; principales pendientes: arch
