@@ -31,9 +31,10 @@ No se incluye una contraseña universal de administrador. Usa una cuenta propia 
 2. Ejecuta `database/migrations/001_catalogo_y_consultas.sql`.
 3. Ejecuta `database/migrations/002_textos_catalogo.sql`.
 4. Ejecuta `database/migrations/003_imagen_morada_street.sql` para asociar la foto a **Morada Street**.
-5. Copia la versión actualizada del proyecto a Laragon. No vuelvas a importar el SQL de instalación sobre tu base existente.
+5. Ejecuta `database/migrations/004_recuperacion_contrasena.sql` para habilitar los enlaces de recuperación.
+6. Copia la versión actualizada del proyecto a Laragon. No vuelvas a importar el SQL de instalación sobre tu base existente.
 
-La primera migración añade la columna de fotos y algunos índices solo si faltan. La segunda amplía las descripciones de los productos de muestra únicamente cuando aún tienen el texto original; también asigna dos fotos locales si coinciden los nombres. La tercera actualiza únicamente la foto y el tono de `Morada Street` (id 6). Ninguna elimina tablas ni registros.
+La primera migración añade la columna de fotos y algunos índices solo si faltan. La segunda amplía las descripciones de los productos de muestra únicamente cuando aún tienen el texto original; también asigna dos fotos locales si coinciden los nombres. La tercera actualiza únicamente la foto y el tono de `Morada Street` (id 6). La cuarta crea la tabla de tokens de recuperación sin modificar las cuentas existentes. Ninguna elimina tablas ni registros.
 
 Si tu base ya tenía cuentas de muestra, entra a **Mi cuenta → Cambiar contraseña** y actualiza la contraseña antes de presentar el proyecto.
 
@@ -52,6 +53,20 @@ Antes de iniciar Apache, el contenedor valida la conexión y ejecuta `database/j
 Para crear el primer administrador en una base nueva, define `JANZU_BOOTSTRAP_ADMIN_EMAIL` y `JANZU_BOOTSTRAP_ADMIN_PASSWORD` como variables privadas del servicio. El arranque crea esa cuenta solo cuando la tabla `usuarios` está vacía. Usa una contraseña temporal única, guárdala de forma segura y cámbiala al entrar. Si no defines esas variables, el visitante podrá registrarse y el propietario puede promover su cuenta con HeidiSQL o el cliente MySQL.
 
 La base local de Laragon no se carga automáticamente en Railway. Antes de copiar datos reales, respalda la base y revisa los datos personales que contiene; importa solo el catálogo que quieras publicar. El SQL inicial contiene productos de demostración, precios e inventario de muestra.
+
+## Recuperación de contraseña
+
+La pantalla **¿Olvidaste tu contraseña?** envía un enlace de un solo uso, válido durante 30 minutos. Para entregar los correos debes configurar un proveedor SMTP con TLS en el servicio JANZU. Guarda estos datos como variables privadas en Railway (o como variables de entorno locales); nunca los subas al repositorio:
+
+- `JANZU_SMTP_HOST`: servidor SMTP del proveedor.
+- `JANZU_SMTP_PORT`: normalmente `587` para STARTTLS o `465` para TLS implícito.
+- `JANZU_SMTP_SECURE`: `tls` (puerto 587) o `ssl` (puerto 465).
+- `JANZU_SMTP_USER` y `JANZU_SMTP_PASS`: credenciales SMTP del proveedor.
+- `JANZU_SMTP_FROM`: dirección remitente verificada.
+- `JANZU_SMTP_FROM_NAME`: nombre que verá el destinatario (opcional).
+- `JANZU_PUBLIC_URL`: dominio público completo, por ejemplo `https://janzu-production.up.railway.app`. Railway también proporciona automáticamente el dominio del servicio.
+
+Usa una contraseña de aplicación o credenciales SMTP del proveedor, no la contraseña normal de tu correo personal. El servicio limita las solicitudes por cuenta, almacena solo el hash del token y no revela si una dirección está registrada.
 
 ## Qué incluye
 

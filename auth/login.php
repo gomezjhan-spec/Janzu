@@ -38,6 +38,7 @@ require __DIR__ . '/../includes/header.php';
         <div class="form-field"><label for="email">Correo electrónico</label><input id="email" type="email" name="email" value="<?= e($email) ?>" autocomplete="email" maxlength="150" data-required-message="Escribe el correo electrónico asociado a tu cuenta." required></div>
         <div class="form-field"><label for="password">Contraseña</label><input id="password" type="password" name="password" autocomplete="current-password" aria-invalid="<?= $passwordError !== '' ? 'true' : 'false' ?>" <?= $passwordError !== '' ? 'aria-describedby="password-error"' : '' ?> required><?php if ($passwordError !== ''): ?><p id="password-error" class="field-error" role="alert"><?= e($passwordError) ?></p><?php endif; ?></div>
         <button class="button button-dark" type="submit">Entrar a mi cuenta <span aria-hidden="true">→</span></button>
+        <p class="form-links"><a href="<?= e(url('auth/olvide.php')) ?>">¿Olvidaste tu contraseña?</a></p>
         <p class="form-links">¿Aún no tienes cuenta? <a href="<?= e(url('auth/registro.php')) ?>">Crea una aquí.</a></p>
     </form>
 </section>
